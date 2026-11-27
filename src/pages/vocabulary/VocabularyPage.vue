@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import VocabularyFeature from '@/features/vocabulary/index.vue'
+import VocabularyFeature from '@/features/vocabulary/VocabularyFeature.vue'
 </script>
 
 <template>
