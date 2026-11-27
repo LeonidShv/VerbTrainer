@@ -29,4 +29,13 @@ export default defineConfigWithVueTs(
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 
   skipFormatting,
+  {
+    rules: {
+      'object-curly-newline': [
+        'error',
+        { ObjectExpression: { minProperties: 1, consistent: true } },
+      ],
+      'object-property-newline': 'error',
+    },
+  },
 )

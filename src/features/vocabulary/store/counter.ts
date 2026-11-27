@@ -7,5 +7,8 @@ export const useCounterStore = defineStore('vocabulary-counter', () => {
     count.value++
   }
 
-  return { count, increment }
+  return {
+    count,
+    increment,
+  }
 })
