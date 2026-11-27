@@ -1,0 +1,281 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import VButton from '@/shared/ui/button/VButton.vue'
+
+export interface Answer {
+  value: string | number
+  label: string
+}
+
+export interface Question {
+  text: string
+  answers: Answer[]
+  correctAnswerId: string | number
+}
+
+interface Props {
+  question: Question
+}
+
+const props = withDefaults(defineProps<Props>(), {})
+
+const selectedAnswer = ref<string | number | null>(null)
+const isChecked = ref(false)
+const isCorrect = ref(false)
+
+const selectAnswer = (value: string | number) => {
+  if (!isChecked.value) {
+    selectedAnswer.value = value
+  }
+}
+
+const checkAnswer = () => {
+  isChecked.value = true
+  isCorrect.value = selectedAnswer.value === props.question.correctAnswerId
+}
+
+const resetAnswer = () => {
+  selectedAnswer.value = null
+  isChecked.value = false
+  isCorrect.value = false
+}
+</script>
+
+<template>
+  <div class="choose-answer-card">
+    <div class="card-header">
+      <h2 class="question-text">{{ question.text }}</h2>
+      <p
+        class="answer-result-status"
+        :class="{ success: isCorrect, error: !isCorrect }"
+        v-if="isChecked"
+      >
+        {{ isCorrect ? 'Okay!' : 'False!' }}
+      </p>
+    </div>
+
+    <div class="card-content">
+      <div class="answers-list">
+        <button
+          v-for="answer in props.question.answers"
+          :key="answer.value"
+          class="answer-btn"
+          :class="{
+            selected: selectedAnswer === answer.value,
+            correct: isChecked && answer.value === props.question.correctAnswerId,
+            incorrect: isChecked && selectedAnswer === answer.value && !isCorrect,
+          }"
+          @click="selectAnswer(answer.value)"
+          :disabled="isChecked"
+        >
+          {{ answer.label }}
+        </button>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <VButton
+        v-if="!isChecked"
+        type="primary"
+        block
+        size="large"
+        :disabled="selectedAnswer === null"
+        @click="checkAnswer"
+      >
+        Проверить ответ
+      </VButton>
+      <VButton v-else type="primary" block @click="resetAnswer"> Попробовать ещё раз </VButton>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.choose-answer-card {
+  max-width: 540px;
+  margin: 20px auto;
+  padding: 32px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  border: 1px solid rgba(64, 158, 255, 0.1);
+}
+
+.card-header {
+  border-bottom: 2px solid #e8f4fd;
+  padding-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.question-text {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.answer-result-status {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 8px;
+  animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  color: white;
+}
+
+.answer-result-status.success {
+  background-color: #67c23a;
+  border: 1px solid #67c23a;
+}
+
+.answer-result-status.error {
+  background-color: #f56c6c;
+  border: 1px solid #f56c6c;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.answers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.answer-btn {
+  padding: 14px 18px;
+  background-color: #f5f7fa;
+  border: 2px solid #d9d9d9;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  font-family: inherit;
+}
+
+.answer-btn:hover:not(:disabled) {
+  border-color: #409eff;
+  background-color: #f0f9ff;
+  color: #409eff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(64, 158, 255, 0.15);
+}
+
+.answer-btn.selected {
+  background-color: #409eff;
+  color: white;
+  border-color: #409eff;
+  box-shadow: 0 6px 20px rgba(64, 158, 255, 0.35);
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.answer-btn.selected:hover:not(:disabled) {
+  background-color: #409eff;
+  border-color: #409eff;
+  box-shadow: 0 10px 32px rgba(64, 158, 255, 0.5);
+}
+
+.answer-btn.correct {
+  background-color: #67c23a;
+  color: white;
+  border-color: #67c23a;
+  box-shadow: 0 6px 20px rgba(103, 194, 58, 0.35);
+}
+
+.answer-btn.correct:hover:not(:disabled) {
+  background-color: #67c23a;
+  border-color: #67c23a;
+  box-shadow: 0 10px 32px rgba(103, 194, 58, 0.5);
+}
+
+.answer-btn.incorrect {
+  background-color: #f56c6c;
+  color: white;
+  border-color: #f56c6c;
+  box-shadow: 0 6px 20px rgba(245, 108, 108, 0.35);
+}
+
+.answer-btn.incorrect:hover:not(:disabled) {
+  background-color: #f56c6c;
+  border-color: #f56c6c;
+  box-shadow: 0 10px 32px rgba(245, 108, 108, 0.5);
+}
+
+.answer-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.card-footer {
+  padding-top: 20px;
+  border-top: 2px solid #e8f4fd;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+:deep(.el-button--primary) {
+  background-color: #409eff;
+  border-color: #409eff;
+  font-weight: 600;
+}
+
+:deep(.el-button--primary:hover) {
+  background-color: #66b1ff;
+  border-color: #66b1ff;
+}
+
+:deep(.el-button--success) {
+  background-color: #67c23a;
+  border-color: #67c23a;
+  font-weight: 600;
+}
+
+:deep(.el-button--success:hover) {
+  background-color: #85ce61;
+  border-color: #85ce61;
+}
+
+:deep(.el-button--large) {
+  padding: 11px 23px;
+  font-size: 15px;
+}
+
+:deep(.el-button:disabled) {
+  background-color: #c6c6c6;
+  border-color: #c6c6c6;
+  color: white;
+}
+</style>

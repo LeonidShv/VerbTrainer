@@ -522,7 +522,12 @@ export const vocabularyList = [
       uk: ['видаляти', 'надсилати', 'друкувати'],
       en: ['to delete', 'to send', 'to print'],
     },
-    wrongPerfect: ['ist heruntergeladen', 'hat herunterladen', 'ist herunterladen', 'hat heruntergeladet'],
+    wrongPerfect: [
+      'ist heruntergeladen',
+      'hat herunterladen',
+      'ist herunterladen',
+      'hat heruntergeladet',
+    ],
   },
   {
     infinitive: 'kennen',
@@ -1047,7 +1052,12 @@ export const vocabularyList = [
       uk: ['стирати', 'надсилати', 'копіювати'],
       en: ['to erase', 'to send', 'to copy'],
     },
-    wrongPerfect: ['ist unterschrieben', 'hat unterschreiben', 'ist unterschreiben', 'hat geunterschrieben'],
+    wrongPerfect: [
+      'ist unterschrieben',
+      'hat unterschreiben',
+      'ist unterschreiben',
+      'hat geunterschrieben',
+    ],
   },
   {
     infinitive: 'vergessen',
@@ -1137,6 +1147,11 @@ export const vocabularyList = [
       uk: ['від’їжджати', 'залишатися', 'заблукати'],
       en: ['to depart', 'to stay', 'to get lost'],
     },
-    wrongPerfect: ['hat zurückgekommen', 'ist zurückkommen', 'hat zurückkommen', 'ist zurückgekommt'],
+    wrongPerfect: [
+      'hat zurückgekommen',
+      'ist zurückkommen',
+      'hat zurückkommen',
+      'ist zurückgekommt',
+    ],
   },
 ]
