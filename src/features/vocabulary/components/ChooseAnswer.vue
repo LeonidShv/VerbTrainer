@@ -2,15 +2,10 @@
 import { ref } from 'vue'
 import VButton from '@/shared/ui/button/VButton.vue'
 
-export interface Answer {
-  value: string | number
-  label: string
-}
-
 export interface Question {
   text: string
-  answers: Answer[]
-  correctAnswerId: string | number
+  answers: string[]
+  correctAnswerId: string
 }
 
 interface Props {
@@ -28,11 +23,11 @@ const emit = defineEmits<{
   next: []
 }>()
 
-const selectedAnswer = ref<string | number | null>(null)
+const selectedAnswer = ref<string | null>(null)
 const isChecked = ref(false)
 const isCorrect = ref(false)
 
-const selectAnswer = (value: string | number) => {
+const selectAnswer = (value: string) => {
   if (!isChecked.value) {
     selectedAnswer.value = value
   }
@@ -71,17 +66,17 @@ const handleNext = () => {
       <div class="answers-list">
         <button
           v-for="answer in props.question.answers"
-          :key="answer.value"
+          :key="answer"
           class="answer-btn"
           :class="{
-            selected: selectedAnswer === answer.value,
-            correct: isChecked && answer.value === props.question.correctAnswerId,
-            incorrect: isChecked && selectedAnswer === answer.value && !isCorrect,
+            selected: selectedAnswer === answer,
+            correct: isChecked && answer === props.question.correctAnswerId,
+            incorrect: isChecked && selectedAnswer === answer && !isCorrect,
           }"
-          @click="selectAnswer(answer.value)"
+          @click="selectAnswer(answer)"
           :disabled="isChecked"
         >
-          {{ answer.label }}
+          {{ answer }}
         </button>
       </div>
     </div>

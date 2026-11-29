@@ -3,35 +3,15 @@ import { ref, computed } from 'vue'
 import { useCounterStore } from '@/features/vocabulary/store/counter'
 import ChooseAnswer from '@/features/vocabulary/components/ChooseAnswer.vue'
 import VButton from '@/shared/ui/button/VButton.vue'
-import type { Answer } from '@/features/vocabulary/components/ChooseAnswer.vue'
 import { vocabularyList } from '@/features/vocabulary/constants/verbsA1'
+import { useVocabularyQuestions } from '@/features/vocabulary/composables/useVocabularyQuestions'
 
 const counter = useCounterStore()
 
 const firstTenVerbs = vocabularyList.slice(0, 10)
 const currentQuestionIndex = ref(0)
 
-const questions = computed(() =>
-  firstTenVerbs.map((verb) => {
-    const answers: Answer[] = [
-      {
-        value: verb.translation.ru,
-        label: verb.translation.ru,
-      },
-      ...verb.wrongTranslations.ru.map((translation) => ({
-        value: translation,
-        label: translation,
-      })),
-    ]
-
-    return {
-      text: `Какой правильный перевод глагола "${verb.infinitive}"?`,
-      answers,
-      correctAnswerId: verb.translation.ru,
-    }
-  })
-)
-
+const { questions } = useVocabularyQuestions(firstTenVerbs, 'ru')
 const currentQuestion = computed(() => questions.value[currentQuestionIndex.value])
 
 const isComplete = computed(() => currentQuestionIndex.value >= firstTenVerbs.length)
