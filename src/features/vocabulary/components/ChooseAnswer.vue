@@ -15,9 +15,18 @@ export interface Question {
 
 interface Props {
   question: Question
+  currentIndex?: number
+  total?: number
 }
 
-const props = withDefaults(defineProps<Props>(), {})
+const props = withDefaults(defineProps<Props>(), {
+  currentIndex: 0,
+  total: 1,
+})
+
+const emit = defineEmits<{
+  next: []
+}>()
 
 const selectedAnswer = ref<string | number | null>(null)
 const isChecked = ref(false)
@@ -34,24 +43,28 @@ const checkAnswer = () => {
   isCorrect.value = selectedAnswer.value === props.question.correctAnswerId
 }
 
-const resetAnswer = () => {
+const handleNext = () => {
   selectedAnswer.value = null
   isChecked.value = false
   isCorrect.value = false
+  emit('next')
 }
 </script>
 
 <template>
   <div class="choose-answer-card">
     <div class="card-header">
-      <h2 class="question-text">{{ question.text }}</h2>
-      <p
-        class="answer-result-status"
-        :class="{ success: isCorrect, error: !isCorrect }"
-        v-if="isChecked"
-      >
-        {{ isCorrect ? 'Okay!' : 'False!' }}
-      </p>
+      <div class="header-content">
+        <h2 class="question-text">{{ question.text }}</h2>
+        <p
+          class="answer-result-status"
+          :class="{ success: isCorrect, error: !isCorrect }"
+          v-if="isChecked"
+        >
+          {{ isCorrect ? 'Okay!' : 'False!' }}
+        </p>
+      </div>
+      <div class="progress-indicator">{{ currentIndex + 1 }}/{{ total }}</div>
     </div>
 
     <div class="card-content">
@@ -84,7 +97,15 @@ const resetAnswer = () => {
       >
         Проверить ответ
       </VButton>
-      <VButton v-else type="primary" block @click="resetAnswer"> Попробовать ещё раз </VButton>
+      <VButton
+        v-else
+        type="primary"
+        block
+        size="large"
+        @click="handleNext"
+      >
+        {{ currentIndex + 1 >= total ? 'Завершить' : 'Далее' }}
+      </VButton>
     </div>
   </div>
 </template>
@@ -114,13 +135,20 @@ const resetAnswer = () => {
   gap: 16px;
 }
 
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1;
+}
+
 .question-text {
   margin: 0;
   font-size: 20px;
   font-weight: 700;
   color: #1f2937;
   line-height: 1.5;
-  flex: 1;
 }
 
 .answer-result-status {
@@ -142,6 +170,16 @@ const resetAnswer = () => {
 .answer-result-status.error {
   background-color: #f56c6c;
   border: 1px solid #f56c6c;
+}
+
+.progress-indicator {
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+  padding: 4px 10px;
+  background-color: #f5f7fa;
+  border-radius: 6px;
+  white-space: nowrap;
 }
 
 .card-content {
