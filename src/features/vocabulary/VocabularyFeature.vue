@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { useCounterStore } from '@/features/vocabulary/store/counter'
 import ChooseAnswer from '@/features/vocabulary/components/ChooseAnswer.vue'
 import VButton from '@/shared/ui/button/VButton.vue'
 import { vocabularyList } from '@/features/vocabulary/constants/verbsA1'
 import { useVocabularyQuestions } from '@/features/vocabulary/composables/useVocabularyQuestions'
-
-const counter = useCounterStore()
 
 const firstTenVerbs = vocabularyList.slice(0, 10)
 const currentQuestionIndex = ref(0)
@@ -23,11 +20,6 @@ const handleNext = () => {
 
 <template>
   <div class="vocabulary-feature">
-    <section class="counter-section">
-      <VButton type="primary" @click="counter.increment()">Увеличить счётчик</VButton>
-      <p>Счётчик: {{ counter.count }}</p>
-    </section>
-
     <section class="choose-answer-section">
       <ChooseAnswer v-if="!isComplete && currentQuestion" :key="currentQuestionIndex" :question="currentQuestion"
         :current-index="currentQuestionIndex" :total="firstTenVerbs.length" @next="handleNext" />
@@ -48,22 +40,6 @@ const handleNext = () => {
   flex-direction: column;
   gap: 32px;
   padding: 20px;
-}
-
-.counter-section {
-  padding: 20px;
-  background: #f5f7fa;
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: flex-start;
-}
-
-.counter-section p {
-  margin: 0;
-  color: #333;
-  font-weight: 500;
 }
 
 .choose-answer-section {
