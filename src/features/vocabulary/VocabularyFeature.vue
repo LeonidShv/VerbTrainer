@@ -29,7 +29,7 @@ const handleNext = () => {
     </section>
 
     <section class="choose-answer-section">
-      <ChooseAnswer v-if="!isComplete" :key="currentQuestionIndex" :question="currentQuestion"
+      <ChooseAnswer v-if="!isComplete && currentQuestion" :key="currentQuestionIndex" :question="currentQuestion"
         :current-index="currentQuestionIndex" :total="firstTenVerbs.length" @next="handleNext" />
 
       <div v-else class="success-message">
