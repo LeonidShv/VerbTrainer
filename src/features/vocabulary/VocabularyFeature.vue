@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import ChooseAnswer from '@/features/vocabulary/components/ChooseAnswer.vue'
-import VButton from '@/shared/ui/button/VButton.vue'
+import VButton from '@/shared/components/button/VButton.vue'
 import { vocabularyList } from '@/features/vocabulary/constants/verbsA1'
 import { getVocabularyQuestions, getVocabularyByLesson } from '@/features/vocabulary/helpers'
 
