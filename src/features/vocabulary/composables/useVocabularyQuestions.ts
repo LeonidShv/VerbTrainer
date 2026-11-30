@@ -8,25 +8,37 @@ interface Verb {
   wrongTranslations: { [key: string]: string[] }
 }
 
-function isValidLanguage(lang: string): lang is AvailableLanguage {
-  return lang in AVAILABLE_LANGUAGES
+function isValidLanguage(lang: any): lang is AvailableLanguage {
+  if (typeof lang !== 'string') return false
+  
+  const trimmedLang = lang.trim().toLowerCase() as any
+  const validLanguages = Object.keys(AVAILABLE_LANGUAGES) as AvailableLanguage[]
+  return validLanguages.includes(trimmedLang)
 }
 
-export function useVocabularyQuestions(verbs: Verb[], lang: string = DEFAULT_LANGUAGE) {
-  const validLang = isValidLanguage(lang) ? lang : DEFAULT_LANGUAGE
+export function useVocabularyQuestions(verbs: Verb[], lang: any = DEFAULT_LANGUAGE) {
+  let validLang: AvailableLanguage
+  
+  if (typeof lang === 'string') {
+    const trimmedAndLowered = lang.trim().toLowerCase() as any
+    const validLanguages = Object.keys(AVAILABLE_LANGUAGES) as AvailableLanguage[]
+    validLang = validLanguages.includes(trimmedAndLowered) ? trimmedAndLowered : DEFAULT_LANGUAGE
+  } else {
+    validLang = DEFAULT_LANGUAGE
+  }
 
   const questions = computed<Question[]>(() =>
     verbs.map((verb) => {
-      const correctAnswer = verb.translation[validLang]
-      const answers = [
-        correctAnswer,
-        ...verb.wrongTranslations[validLang],
-      ]
+      const correctAnswer = verb.translation[validLang]?.trim()
+      const wrongAnswers =
+        verb.wrongTranslations[validLang]?.filter((answer) => answer && answer.trim()) ?? []
+
+      const answers = correctAnswer ? [correctAnswer, ...wrongAnswers] : wrongAnswers
 
       return {
         text: `Какой правильный перевод глагола "${verb.infinitive}"?`,
         answers,
-        correctAnswerId: correctAnswer,
+        correctAnswerId: correctAnswer || '',
       }
     }),
   )

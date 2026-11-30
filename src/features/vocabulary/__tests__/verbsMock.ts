@@ -150,3 +150,76 @@ export const verbsMock = [
     wrongPerfect: ['ist angezogen', 'hat anziehen', 'ist anziehen', 'hat angezieht'],
   },
 ]
+
+// Edge case mocks
+export const verbsEdgeCaseMock = {
+  missingLanguageKey: {
+    infinitive: 'abweichen',
+    translation: {
+      ru: 'отклоняться',
+      en: 'to deviate',
+      // uk is missing
+    },
+    wrongTranslations: {
+      ru: ['приближаться', 'удаляться'],
+      en: ['to approach', 'to move away'],
+      // uk is missing
+    },
+  },
+
+  emptyWrongTranslations: {
+    infinitive: 'abfeuern',
+    translation: {
+      ru: 'увольнять',
+      uk: 'звільняти',
+      en: 'to fire',
+    },
+    wrongTranslations: {
+      ru: [],
+      uk: [],
+      en: [],
+    },
+  },
+
+  insufficientWrongTranslations: {
+    infinitive: 'abfinden',
+    translation: {
+      ru: 'мириться',
+      uk: 'миритися',
+      en: 'to come to terms',
+    },
+    wrongTranslations: {
+      ru: ['спорить'],
+      uk: ['сперечатися'],
+      en: ['to argue'],
+    },
+  },
+
+  emptyStringTranslation: {
+    infinitive: 'abflauen',
+    translation: {
+      ru: '',
+      uk: 'слабнути',
+      en: 'to ease off',
+    },
+    wrongTranslations: {
+      ru: ['усиливаться', 'продолжаться'],
+      uk: ['посилюватися', 'продовжуватися'],
+      en: ['to intensify', 'to continue'],
+    },
+  },
+
+  emptyStringWrongTranslations: {
+    infinitive: 'abflauen2',
+    translation: {
+      ru: 'слабеть',
+      uk: 'слабнути',
+      en: 'to weaken',
+    },
+    wrongTranslations: {
+      ru: ['', 'усиливаться'],
+      uk: ['', 'посилюватися'],
+      en: ['', 'to intensify'],
+    },
+  },
+}

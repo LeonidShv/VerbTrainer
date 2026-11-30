@@ -11,7 +11,7 @@ const counter = useCounterStore()
 const firstTenVerbs = vocabularyList.slice(0, 10)
 const currentQuestionIndex = ref(0)
 
-const { questions } = useVocabularyQuestions(firstTenVerbs, 'ru2')
+const { questions } = useVocabularyQuestions(firstTenVerbs, 'ru')
 const currentQuestion = computed(() => questions.value[currentQuestionIndex.value])
 
 const isComplete = computed(() => currentQuestionIndex.value >= firstTenVerbs.length)
