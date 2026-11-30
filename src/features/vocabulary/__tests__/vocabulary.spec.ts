@@ -3,6 +3,7 @@
 // @ts-nocheck
 import { describe, expect, it } from 'vitest'
 import { useVocabularyQuestions } from '@/features/vocabulary/composables/useVocabularyQuestions.ts'
+import { getVocabularyByLesson, getTotalLessons } from '@/features/vocabulary/composables/useLessonVocabulary.ts'
 import { verbsMock, verbsEdgeCaseMock } from '@/features/vocabulary/__tests__/verbsMock'
 
 describe('useVocabularyQuestions', () => {
@@ -208,5 +209,62 @@ describe('useVocabularyQuestions - Edge Cases', () => {
     expect(new Set(question.answers)).toEqual(
       new Set([mockVerb.translation.en, ...mockVerb.wrongTranslations.en]),
     )
+  })
+})
+
+describe('useLessonVocabulary', () => {
+  it('returns first 10 items for lesson 1', () => {
+    const items = Array.from({ length: 83 }, (_, i) => i + 1)
+    const lesson1 = getVocabularyByLesson(items, 1)
+
+    expect(lesson1).toHaveLength(10)
+    expect(lesson1).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+  })
+
+  it('returns second 10 items for lesson 2', () => {
+    const items = Array.from({ length: 83 }, (_, i) => i + 1)
+    const lesson2 = getVocabularyByLesson(items, 2)
+
+    expect(lesson2).toHaveLength(10)
+    expect(lesson2).toEqual([11, 12, 13, 14, 15, 16, 17, 18, 19, 20])
+  })
+
+  it('returns remaining items for last lesson', () => {
+    const items = Array.from({ length: 83 }, (_, i) => i + 1)
+    const lesson9 = getVocabularyByLesson(items, 9)
+
+    expect(lesson9).toHaveLength(3)
+    expect(lesson9).toEqual([81, 82, 83])
+  })
+
+  it('returns empty array for lesson beyond available lessons', () => {
+    const items = Array.from({ length: 83 }, (_, i) => i + 1)
+    const lesson10 = getVocabularyByLesson(items, 10)
+
+    expect(lesson10).toEqual([])
+  })
+
+  it('returns first lesson when lesson number is 0 or negative', () => {
+    const items = Array.from({ length: 83 }, (_, i) => i + 1)
+
+    expect(getVocabularyByLesson(items, 0)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    expect(getVocabularyByLesson(items, -1)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+  })
+
+  it('calculates total lessons correctly for 83 items', () => {
+    expect(getTotalLessons(83)).toBe(9)
+  })
+
+  it('calculates total lessons correctly for 100 items', () => {
+    expect(getTotalLessons(100)).toBe(10)
+  })
+
+  it('calculates total lessons correctly for 10 items', () => {
+    expect(getTotalLessons(10)).toBe(1)
+  })
+
+  it('handles empty vocabulary list', () => {
+    expect(getTotalLessons(0)).toBe(0)
+    expect(getVocabularyByLesson([], 1)).toEqual([])
   })
 })

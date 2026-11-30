@@ -1,17 +1,26 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useRoute } from 'vue-router'
 import ChooseAnswer from '@/features/vocabulary/components/ChooseAnswer.vue'
 import VButton from '@/shared/ui/button/VButton.vue'
 import { vocabularyList } from '@/features/vocabulary/constants/verbsA1'
 import { useVocabularyQuestions } from '@/features/vocabulary/composables/useVocabularyQuestions'
+import { getVocabularyByLesson } from '@/features/vocabulary/composables/useLessonVocabulary'
 
-const firstTenVerbs = vocabularyList.slice(0, 10)
+const route = useRoute()
 const currentQuestionIndex = ref(0)
 
-const { questions } = useVocabularyQuestions(firstTenVerbs, 'ru')
+const lessonNumber = computed(() => {
+  const lesson = Number(route.query.lesson) || 1
+  return Math.max(1, lesson)
+})
+
+const lessonVerbs = computed(() => getVocabularyByLesson(vocabularyList, lessonNumber.value))
+
+const { questions } = useVocabularyQuestions(lessonVerbs.value, 'ru')
 const currentQuestion = computed(() => questions.value[currentQuestionIndex.value])
 
-const isComplete = computed(() => currentQuestionIndex.value >= firstTenVerbs.length)
+const isComplete = computed(() => currentQuestionIndex.value >= lessonVerbs.value.length)
 
 const handleNext = () => {
   currentQuestionIndex.value++
@@ -22,12 +31,12 @@ const handleNext = () => {
   <div class="vocabulary-feature">
     <section class="choose-answer-section">
       <ChooseAnswer v-if="!isComplete && currentQuestion" :key="currentQuestionIndex" :question="currentQuestion"
-        :current-index="currentQuestionIndex" :total="firstTenVerbs.length" @next="handleNext" />
+        :current-index="currentQuestionIndex" :total="lessonVerbs.length" @next="handleNext" />
 
       <div v-else class="success-message">
         <div class="success-icon">✨</div>
         <h2>Поздравляем!</h2>
-        <p>Вы успешно ответили на все 10 вопросов!</p>
+        <p>Вы успешно ответили на все {{ lessonVerbs.length }} вопросов урока {{ lessonNumber }}!</p>
         <VButton type="primary" @click="currentQuestionIndex = 0"> Начать заново </VButton>
       </div>
     </section>
