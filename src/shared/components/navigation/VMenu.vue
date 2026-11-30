@@ -1,7 +1,7 @@
 <template>
   <el-menu :default-active="defaultActive" :collapse="collapse" class="el-menu-vertical-demo" @open="handleOpen"
     @close="handleClose" @select="handleSelect">
-    <el-menu-item class="toggle-menu-item">
+    <el-menu-item class="toggle-menu-item toggle-menu-item-collapse">
       <button class="menu-toggle" @click="emit('toggle')" :title="collapse ? 'Expand' : 'Collapse'">
         <el-icon class="toggle-icon">
           <ArrowRight v-if="collapse" />
@@ -115,8 +115,8 @@ const handleSelect = (index: string, indexPath: string[]) => {
   align-items: center;
   justify-content: center;
   margin-left: auto;
-  width: 20px;
-  height: 20px;
+  width: 63px;
+  height: 32px;
   border: 0;
   border-radius: 4px;
   background: #fff;
@@ -133,5 +133,20 @@ const handleSelect = (index: string, indexPath: string[]) => {
 
 .toggle-icon {
   font-size: 18px;
+}
+
+.toggle-menu-item {
+  height: 40px !important;
+  background: transparent !important;
+  padding: 0;
+}
+
+.toggle-menu-item :deep(.el-menu-item__title) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.toggle-menu-item:hover {
+  background: transparent !important;
 }
 </style>
