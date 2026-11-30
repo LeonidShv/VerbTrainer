@@ -1,12 +1,15 @@
 <template>
-  <el-menu
-    :default-active="defaultActive"
-    :collapse="collapse"
-    class="el-menu-vertical-demo"
-    @open="handleOpen"
-    @close="handleClose"
-    @select="handleSelect"
-  >
+  <el-menu :default-active="defaultActive" :collapse="collapse" class="el-menu-vertical-demo" @open="handleOpen"
+    @close="handleClose" @select="handleSelect">
+    <el-menu-item class="toggle-menu-item">
+      <button class="menu-toggle" @click="emit('toggle')" :title="collapse ? 'Expand' : 'Collapse'">
+        <el-icon class="toggle-icon">
+          <ArrowRight v-if="collapse" />
+          <ArrowLeft v-else />
+        </el-icon>
+      </button>
+    </el-menu-item>
+
     <template v-for="item in items" :key="item.index">
       <!-- Меню с подэлементами (имеет children) -->
       <el-sub-menu v-if="item.children && item.children.length > 0" :index="item.index">
@@ -37,7 +40,9 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import type { PropType } from 'vue'
+import { ArrowLeft, ArrowRight } from '@element-plus/icons-vue'
 import { ElMenu, ElSubMenu, ElMenuItem, ElMenuItemGroup, ElIcon } from 'element-plus'
 import 'element-plus/es/components/menu/style/css'
 import 'element-plus/es/components/icon/style/css'
@@ -60,6 +65,7 @@ const emit = defineEmits<{
   open: [key: string, keyPath: string[]]
   close: [key: string, keyPath: string[]]
   select: [index: string, indexPath: string[]]
+  toggle: []
 }>()
 
 defineProps({
@@ -77,6 +83,8 @@ defineProps({
   },
 })
 
+const isCollapse = ref(true)
+
 const handleOpen = (key: string, keyPath: string[]) => {
   emit('open', key, keyPath)
 }
@@ -91,8 +99,39 @@ const handleSelect = (index: string, indexPath: string[]) => {
 </script>
 
 <style scoped>
+.el-menu-vertical-demo {
+  height: 100%;
+  /* border: none; */
+  flex: 1;
+}
+
 .el-menu-vertical-demo:not(.el-menu--collapse) {
-  width: 200px;
-  min-height: 400px;
+  width: 100%;
+  min-height: auto;
+}
+
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  flex-shrink: 0;
+}
+
+.menu-toggle:hover {
+  border-color: #409eff;
+  color: #409eff;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+.toggle-icon {
+  font-size: 18px;
 }
 </style>

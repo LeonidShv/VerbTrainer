@@ -62,9 +62,8 @@ const menuItems: MenuItem[] = [
 }
 
 .app-sidebar {
-  width: 250px;
-  border-right: 1px solid #f0f0f0;
-  overflow-y: auto;
+  width: 185px;
+  overflow: hidden;
 }
 
 .app-content {
@@ -73,5 +72,3 @@ const menuItems: MenuItem[] = [
   padding: 20px;
 }
 </style>
-
-
