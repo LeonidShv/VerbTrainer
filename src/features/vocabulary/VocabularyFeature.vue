@@ -4,8 +4,7 @@ import { useRoute } from 'vue-router'
 import ChooseAnswer from '@/features/vocabulary/components/ChooseAnswer.vue'
 import VButton from '@/shared/ui/button/VButton.vue'
 import { vocabularyList } from '@/features/vocabulary/constants/verbsA1'
-import { useVocabularyQuestions } from '@/features/vocabulary/composables/useVocabularyQuestions'
-import { getVocabularyByLesson } from '@/features/vocabulary/composables/useLessonVocabulary'
+import { getVocabularyQuestions, getVocabularyByLesson } from '@/features/vocabulary/helpers'
 
 const route = useRoute()
 const currentQuestionIndex = ref(0)
@@ -17,7 +16,7 @@ const lessonNumber = computed(() => {
 
 const lessonVerbs = computed(() => getVocabularyByLesson(vocabularyList, lessonNumber.value))
 
-const { questions } = useVocabularyQuestions(lessonVerbs.value, 'ru')
+const questions = computed(() => getVocabularyQuestions(lessonVerbs.value, 'ru'))
 const currentQuestion = computed(() => questions.value[currentQuestionIndex.value])
 
 const isComplete = computed(() => currentQuestionIndex.value >= lessonVerbs.value.length)
