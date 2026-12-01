@@ -4,7 +4,15 @@
       <VNavigation :items="menuItems" />
     </aside>
     <main class="app-content">
-      <header class="content-header"></header>
+      <header class="content-header">
+        <span class="test-translation">{{ $t('common.lesson') }}</span>
+        <select v-model="locale" class="language-select">
+          <option value="en">English</option>
+          <option value="ru">Русский</option>
+          <option value="uk">Українська</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </header>
       <div class="content-body">
         <RouterView />
       </div>
@@ -16,11 +24,13 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
 import { Location, Menu as IconMenu } from '@element-plus/icons-vue'
+import { useI18n } from 'vue-i18n'
 import VNavigation from '@/shared/components/navigation/VNavigation.vue'
 import { verbsA1 } from '@/shared/constants/verbsA1.ts'
 import { useLessonMenuItems } from '@/shared/composables/useLessonMenuItems'
 import type { MenuItem } from '@/shared/components/navigation/VMenu.vue'
 
+const { locale } = useI18n()
 const { lessonMenuItems } = useLessonMenuItems(verbsA1)
 
 const menuItems: MenuItem[] = [
@@ -68,6 +78,29 @@ const menuItems: MenuItem[] = [
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.language-select {
+  padding: 8px 12px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: #fff;
+  transition: border-color 0.3s;
+}
+
+.language-select:hover {
+  border-color: #409eff;
+}
+
+.language-select:focus {
+  outline: none;
+  border-color: #409eff;
+  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
 }
 
 .content-body {
