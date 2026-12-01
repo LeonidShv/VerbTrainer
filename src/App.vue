@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
-import { Location, Menu as IconMenu, Document, Setting } from '@element-plus/icons-vue'
+import { Location, Menu as IconMenu } from '@element-plus/icons-vue'
 import VNavigation from '@/shared/components/navigation/VNavigation.vue'
 import { verbsA1 } from '@/shared/constants/verbsA1.ts'
 import { useLessonMenuItems } from '@/shared/composables/useLessonMenuItems'

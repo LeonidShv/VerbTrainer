@@ -1,7 +1,7 @@
 <template>
   <el-menu :default-active="defaultActive" :collapse="collapse" class="el-menu-vertical-demo" @open="handleOpen"
     @close="handleClose" @select="handleSelect">
-    <el-menu-item class="toggle-menu-item toggle-menu-item-collapse">
+    <el-menu-item index="toggle-menu-item" class="toggle-menu-item toggle-menu-item-collapse">
       <button class="menu-toggle" @click="emit('toggle')" :title="collapse ? 'Expand' : 'Collapse'">
         <el-icon class="toggle-icon">
           <ArrowRight v-if="collapse" />
@@ -48,7 +48,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
 import type { PropType } from 'vue'
 import { ArrowLeft, ArrowRight } from '@element-plus/icons-vue'
 import { ElMenu, ElSubMenu, ElMenuItem, ElMenuItemGroup, ElIcon } from 'element-plus'
@@ -92,8 +91,6 @@ defineProps({
     default: false,
   },
 })
-
-const isCollapse = ref(true)
 
 const handleOpen = (key: string, keyPath: string[]) => {
   emit('open', key, keyPath)
