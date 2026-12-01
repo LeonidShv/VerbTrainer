@@ -1,4 +1,4 @@
-export const vocabularyList = [
+export const verbsA1 = [
   {
     infinitive: 'abbiegen',
     perfect: 'ist abgebogen',

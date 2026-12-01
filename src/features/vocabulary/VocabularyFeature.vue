@@ -3,18 +3,18 @@ import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import ChooseAnswer from '@/features/vocabulary/components/ChooseAnswer.vue'
 import VButton from '@/shared/components/button/VButton.vue'
-import { vocabularyList } from '@/features/vocabulary/constants/verbsA1'
+import { verbsA1 } from '@/shared/constants/verbsA1.ts'
 import { getVocabularyQuestions, getVocabularyByLesson } from '@/features/vocabulary/helpers'
 
 const route = useRoute()
 const currentQuestionIndex = ref(0)
 
 const lessonNumber = computed(() => {
-  const lesson = Number(route.query.lesson) || 1
+  const lesson = Number(route.params.lesson) || 1
   return Math.max(1, lesson)
 })
 
-const lessonVerbs = computed(() => getVocabularyByLesson(vocabularyList, lessonNumber.value))
+const lessonVerbs = computed(() => getVocabularyByLesson(verbsA1, lessonNumber.value))
 
 const questions = computed(() => getVocabularyQuestions(lessonVerbs.value, 'ru'))
 const currentQuestion = computed(() => questions.value[currentQuestionIndex.value])

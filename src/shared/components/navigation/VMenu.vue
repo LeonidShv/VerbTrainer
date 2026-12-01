@@ -23,7 +23,10 @@
         <!-- Группы меню -->
         <el-menu-item-group v-for="group in item.children" :key="group.index" :title="group.label">
           <el-menu-item v-for="subItem in group.children" :key="subItem.index" :index="subItem.index">
-            {{ subItem.label }}
+            <router-link v-if="subItem.link" :to="subItem.link" class="menu-link">
+              {{ subItem.label }}
+            </router-link>
+            <span v-else>{{ subItem.label }}</span>
           </el-menu-item>
         </el-menu-item-group>
       </el-sub-menu>
@@ -33,7 +36,12 @@
         <el-icon v-if="item.icon">
           <component :is="item.icon" />
         </el-icon>
-        <template #title>{{ item.label }}</template>
+        <template #title>
+          <router-link v-if="item.link && !item.disabled" :to="item.link" class="menu-link">
+            {{ item.label }}
+          </router-link>
+          <span v-else>{{ item.label }}</span>
+        </template>
       </el-menu-item>
     </template>
   </el-menu>
@@ -52,12 +60,14 @@ export interface MenuItem {
   label: string
   icon?: any
   disabled?: boolean
+  link?: string
   children?: MenuItemGroup[]
 }
 
 export interface MenuItemGroup {
   index: string
   label: string
+  link?: string
   children: MenuItem[]
 }
 
@@ -148,5 +158,14 @@ const handleSelect = (index: string, indexPath: string[]) => {
 
 .toggle-menu-item:hover {
   background: transparent !important;
+}
+
+.menu-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu-link:hover {
+  color: inherit;
 }
 </style>

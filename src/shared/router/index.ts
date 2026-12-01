@@ -3,7 +3,7 @@ import VocabularyPage from '../../pages/vocabulary/VocabularyPage.vue'
 
 export const routes = [
   {
-    path: '/',
+    path: '/unregel-verben-a1/:lesson?',
     name: 'vocabulary',
     component: VocabularyPage,
   },
