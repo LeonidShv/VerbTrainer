@@ -1,5 +1,5 @@
 <template>
-  <div class="navigation-feature">
+  <div class="navigation-feature" :class="{ 'mobile-overlay': isMobile && !isCollapse }">
     <div class="navigation-header">
       <div class="logo" :class="{ 'logo-сollapse': isCollapse }">
         {{ isCollapse ? 'D' : 'LernDeutsch' }}
@@ -60,12 +60,21 @@ const handleToggle = () => {
   height: 100%;
   width: 100%;
   background: #fff;
+  transition: all 0.3s ease-in-out;
+}
+
+.navigation-feature.mobile-overlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 999;
+  width: auto;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
 }
 
 .navigation-header {
   display: flex;
   align-items: center;
-  /* justify-content: space-between; */
   height: 60px;
   padding: 0 10px;
   border-bottom: 1px solid #f0f0f0;
