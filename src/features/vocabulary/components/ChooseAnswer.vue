@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import VButton from '@/shared/components/button/VButton.vue'
 
@@ -22,12 +22,16 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits<{
     next: []
+    restart: []
 }>()
 
 const { t } = useI18n()
 const selectedAnswer = ref<string | null>(null)
 const isChecked = ref(false)
 const isCorrect = ref(false)
+const isExerciseComplete = ref(false)
+
+const isLastExercise = computed(() => props.currentIndex + 1 >= props.total)
 
 const selectAnswer = (value: string) => {
     if (!isChecked.value) {
@@ -41,46 +45,71 @@ const checkAnswer = () => {
 }
 
 const handleNext = () => {
+    if (isLastExercise.value) {
+        isExerciseComplete.value = true
+    } else {
+        selectedAnswer.value = null
+        isChecked.value = false
+        isCorrect.value = false
+        emit('next')
+    }
+}
+
+const handleRestart = () => {
     selectedAnswer.value = null
     isChecked.value = false
     isCorrect.value = false
-    emit('next')
+    isExerciseComplete.value = false
+    emit('restart')
 }
 </script>
 
 <template>
     <div class="choose-answer-card">
-        <div class="card-header">
-            <div class="header-content">
-                <h2 class="question-text">{{ question.text }}</h2>
-                <p class="answer-result-status" :class="{ success: isCorrect, error: !isCorrect }" v-if="isChecked">
-                    {{ isCorrect ? 'Okay!' : 'False!' }}
-                </p>
+        <template v-if="!isExerciseComplete">
+            <div class="card-header">
+                <div class="header-content">
+                    <h2 class="question-text">{{ question.text }}</h2>
+                    <p class="answer-result-status" :class="{ success: isCorrect, error: !isCorrect }" v-if="isChecked">
+                        {{ isCorrect ? 'Okay!' : 'False!' }}
+                    </p>
+                </div>
+                <div class="progress-indicator">{{ currentIndex + 1 }}/{{ total }}</div>
             </div>
-            <div class="progress-indicator">{{ currentIndex + 1 }}/{{ total }}</div>
-        </div>
 
-        <div class="card-content">
-            <div class="answers-list">
-                <button v-for="answer in props.question.answers" :key="answer" class="answer-btn" :class="{
-                    selected: selectedAnswer === answer,
-                    correct: isChecked && answer === props.question.correctAnswerId,
-                    incorrect: isChecked && selectedAnswer === answer && !isCorrect,
-                }" @click="selectAnswer(answer)" :disabled="isChecked">
-                    {{ answer }}
-                </button>
+            <div class="card-content">
+                <div class="answers-list">
+                    <button v-for="answer in props.question.answers" :key="answer" class="answer-btn" :class="{
+                        selected: selectedAnswer === answer,
+                        correct: isChecked && answer === props.question.correctAnswerId,
+                        incorrect: isChecked && selectedAnswer === answer && !isCorrect,
+                    }" @click="selectAnswer(answer)" :disabled="isChecked">
+                        {{ answer }}
+                    </button>
+                </div>
             </div>
-        </div>
 
-        <div class="card-footer">
-            <VButton v-if="!isChecked" type="primary" block size="large" :disabled="selectedAnswer === null"
-                @click="checkAnswer">
-                {{ t('buttons.checkAnswer') }}
-            </VButton>
-            <VButton v-else type="primary" block size="large" @click="handleNext">
-                {{ currentIndex + 1 >= total ? t('buttons.finish') : t('buttons.next') }}
-            </VButton>
-        </div>
+            <div class="card-footer">
+                <VButton v-if="!isChecked" type="primary" block size="large" :disabled="selectedAnswer === null"
+                    @click="checkAnswer">
+                    {{ t('buttons.checkAnswer') }}
+                </VButton>
+                <VButton v-else type="primary" block size="large" @click="handleNext">
+                    {{ isLastExercise ? t('buttons.finish') : t('buttons.next') }}
+                </VButton>
+            </div>
+        </template>
+
+        <template v-else>
+            <div class="success-message">
+                <div class="success-icon">✨</div>
+                <h2>Отлично!</h2>
+                <p>Вы завершили это упражнение</p>
+                <VButton type="primary" block size="large" @click="handleRestart">
+                    Повторить упражнение
+                </VButton>
+            </div>
+        </template>
     </div>
 </template>
 
@@ -246,6 +275,34 @@ const handleNext = () => {
     gap: 16px;
 }
 
+.success-message {
+    padding: 60px 32px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.success-icon {
+    font-size: 48px;
+    animation: bounce 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.success-message h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.success-message p {
+    margin: 0;
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+}
+
 @keyframes slideInRight {
     from {
         opacity: 0;
@@ -255,6 +312,20 @@ const handleNext = () => {
     to {
         opacity: 1;
         transform: translateX(0);
+    }
+}
+
+@keyframes bounce {
+    0% {
+        transform: scale(0) rotate(-45deg);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
     }
 }
 
