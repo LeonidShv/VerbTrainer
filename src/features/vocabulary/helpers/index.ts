@@ -5,6 +5,8 @@ interface Verb {
   infinitive: string
   translation: { [key: string]: string }
   wrongTranslations: { [key: string]: string[] }
+  perfect?: string
+  wrongPerfect?: string[]
 }
 
 export function shuffleArray<T>(array: T[]): T[] {
@@ -44,6 +46,22 @@ export function getVocabularyQuestions(
 
     return {
       text: `Какой правильный перевод глагола "${verb.infinitive}"?`,
+      answers: shuffledAnswers,
+      correctAnswerId: correctAnswer || '',
+    }
+  })
+}
+
+export function getPerfectFormQuestions(verbs: Verb[]): Question[] {
+  return verbs.map((verb) => {
+    const correctAnswer = verb.perfect?.trim()
+    const wrongAnswers = verb.wrongPerfect?.filter((answer) => answer && answer.trim()) ?? []
+
+    const answers = correctAnswer ? [correctAnswer, ...wrongAnswers] : wrongAnswers
+    const shuffledAnswers = shuffleArray(answers)
+
+    return {
+      text: `Выберите правильную perfect форму для глагола "${verb.infinitive}"`,
       answers: shuffledAnswers,
       correctAnswerId: correctAnswer || '',
     }

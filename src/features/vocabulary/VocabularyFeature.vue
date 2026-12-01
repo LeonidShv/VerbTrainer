@@ -4,10 +4,11 @@ import { useRoute } from 'vue-router'
 import ChooseAnswer from '@/features/vocabulary/components/ChooseAnswer.vue'
 import VButton from '@/shared/components/button/VButton.vue'
 import { verbsA1 } from '@/shared/constants/verbsA1.ts'
-import { getVocabularyQuestions, getVocabularyByLesson } from '@/features/vocabulary/helpers'
+import { getVocabularyQuestions, getPerfectFormQuestions, getVocabularyByLesson } from '@/features/vocabulary/helpers'
 
 const route = useRoute()
-const currentQuestionIndex = ref(0)
+const currentTranslationIndex = ref(0)
+const currentPerfectIndex = ref(0)
 
 const lessonNumber = computed(() => {
   const lesson = Number(route.params.lesson) || 1
@@ -16,27 +17,48 @@ const lessonNumber = computed(() => {
 
 const lessonVerbs = computed(() => getVocabularyByLesson(verbsA1, lessonNumber.value))
 
-const questions = computed(() => getVocabularyQuestions(lessonVerbs.value, 'ru'))
-const currentQuestion = computed(() => questions.value[currentQuestionIndex.value])
+const translationQuestions = computed(() => getVocabularyQuestions(lessonVerbs.value, 'ru'))
+const perfectQuestions = computed(() => getPerfectFormQuestions(lessonVerbs.value))
 
-const isComplete = computed(() => currentQuestionIndex.value >= lessonVerbs.value.length)
+const currentQuestion = computed(() => translationQuestions.value[currentTranslationIndex.value])
+const currentPerfectQuestion = computed(() => perfectQuestions.value[currentPerfectIndex.value])
 
-const handleNext = () => {
-  currentQuestionIndex.value++
+const isComplete = computed(() => currentTranslationIndex.value >= lessonVerbs.value.length && currentPerfectIndex.value >= lessonVerbs.value.length)
+
+const handleTranslationNext = () => {
+  currentTranslationIndex.value++
+}
+
+const handlePerfectNext = () => {
+  currentPerfectIndex.value++
 }
 </script>
 
 <template>
   <div class="vocabulary-feature">
     <section class="choose-answer-section">
-      <ChooseAnswer v-if="!isComplete && currentQuestion" :key="currentQuestionIndex" :question="currentQuestion"
-        :current-index="currentQuestionIndex" :total="lessonVerbs.length" @next="handleNext" />
+      <div v-if="!isComplete && currentQuestion && currentPerfectQuestion" class="cards-grid">
+        <ChooseAnswer 
+          :key="`translation-${currentTranslationIndex}`"
+          :question="currentQuestion"
+          :current-index="currentTranslationIndex" 
+          :total="lessonVerbs.length" 
+          @next="handleTranslationNext" 
+        />
+        <ChooseAnswer 
+          :key="`perfect-${currentPerfectIndex}`"
+          :question="currentPerfectQuestion"
+          :current-index="currentPerfectIndex" 
+          :total="lessonVerbs.length" 
+          @next="handlePerfectNext" 
+        />
+      </div>
 
       <div v-else class="success-message">
         <div class="success-icon">✨</div>
         <h2>Поздравляем!</h2>
-        <p>Вы ответили на {{ lessonVerbs.length }} вопросов урока {{ lessonNumber }}!</p>
-        <VButton type="primary" @click="currentQuestionIndex = 0"> Начать заново </VButton>
+        <p>Вы ответили на {{ lessonVerbs.length * 2 }} вопросов урока {{ lessonNumber }}!</p>
+        <VButton type="primary" @click="() => { currentTranslationIndex = 0; currentPerfectIndex = 0 }"> Начать заново </VButton>
       </div>
     </section>
   </div>
@@ -51,6 +73,14 @@ const handleNext = () => {
 
 .choose-answer-section {
   width: 100%;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .success-message {
@@ -100,6 +130,12 @@ const handleNext = () => {
 
   100% {
     transform: scale(1) rotate(0deg);
+  }
+}
+
+@media (max-width: 1200px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>
