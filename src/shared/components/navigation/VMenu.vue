@@ -1,6 +1,6 @@
 <template>
-  <el-menu :default-active="defaultActive" :collapse="collapse" class="el-menu-vertical-demo" @open="handleOpen"
-    @close="handleClose" @select="handleSelect">
+  <el-menu :default-active="defaultActive" :collapse="collapse" :default-openeds="defaultOpenedGroups"
+    class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose" @select="handleSelect">
     <el-menu-item index="toggle-menu-item" class="toggle-menu-item toggle-menu-item-collapse">
       <button class="menu-toggle" @click="emit('toggle')" :title="collapse ? 'Expand' : 'Collapse'">
         <el-icon class="toggle-icon">
@@ -49,10 +49,15 @@
 
 <script setup lang="ts">
 import type { PropType } from 'vue'
+import { computed } from 'vue'
 import { ArrowLeft, ArrowRight } from '@element-plus/icons-vue'
 import { ElMenu, ElSubMenu, ElMenuItem, ElMenuItemGroup, ElIcon } from 'element-plus'
+import { useWindowSize } from '@vueuse/core'
 import 'element-plus/es/components/menu/style/css'
 import 'element-plus/es/components/icon/style/css'
+
+const { width } = useWindowSize()
+const MOBILE_BREAKPOINT = 768
 
 export interface MenuItem {
   index: string
@@ -77,7 +82,7 @@ const emit = defineEmits<{
   toggle: []
 }>()
 
-defineProps({
+const props = defineProps({
   items: {
     type: Array as PropType<MenuItem[]>,
     default: () => [],
@@ -92,6 +97,18 @@ defineProps({
   },
 })
 
+const isMobile = computed(() => width.value < MOBILE_BREAKPOINT)
+
+// На десктопе открываем первую el-menu-item-group по умолчанию
+const defaultOpenedGroups = computed(() => {
+  if (isMobile.value) return []
+  
+  const firstItem = props.items.find(item => item.children && item.children.length > 0)
+  if (!firstItem) return []
+  
+  return [firstItem.index]
+})
+
 const handleOpen = (key: string, keyPath: string[]) => {
   emit('open', key, keyPath)
 }
@@ -103,6 +120,7 @@ const handleClose = (key: string, keyPath: string[]) => {
 const handleSelect = (index: string, indexPath: string[]) => {
   emit('select', index, indexPath)
 }
+
 </script>
 
 <style scoped>
