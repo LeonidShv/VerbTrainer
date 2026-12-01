@@ -7,6 +7,18 @@ interface Verb {
   wrongTranslations: { [key: string]: string[] }
 }
 
+export function shuffleArray<T>(array: T[]): T[] {
+  if (!Array.isArray(array)) return []
+  if (array.length <= 1) return [...array]
+
+  const shuffled = [...array]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+  return shuffled
+}
+
 export function getVocabularyQuestions(
   verbs: Verb[],
   lang: unknown = DEFAULT_LANGUAGE,
@@ -28,10 +40,11 @@ export function getVocabularyQuestions(
       verb.wrongTranslations[validLang]?.filter((answer) => answer && answer.trim()) ?? []
 
     const answers = correctAnswer ? [correctAnswer, ...wrongAnswers] : wrongAnswers
+    const shuffledAnswers = shuffleArray(answers)
 
     return {
       text: `Какой правильный перевод глагола "${verb.infinitive}"?`,
-      answers,
+      answers: shuffledAnswers,
       correctAnswerId: correctAnswer || '',
     }
   })

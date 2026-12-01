@@ -142,7 +142,6 @@ describe('useLessonMenuItems', () => {
     const mockVocab = Array.from({ length: 35 }, (_, i) => ({ id: i }))
     const { lessonMenuItems } = useLessonMenuItems(mockVocab)
     const result = lessonMenuItems.value
-    spec.ts
     result.forEach((lesson) => {
       // Index should start with '1-' and contain only numbers and dash
       expect(lesson.index.startsWith('1-')).toBe(true)

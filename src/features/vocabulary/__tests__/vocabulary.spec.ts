@@ -6,6 +6,7 @@ import {
   getVocabularyQuestions,
   getVocabularyByLesson,
   _getTotalLessons,
+  shuffleArray,
 } from '@/features/vocabulary/helpers'
 import { verbsMock, verbsEdgeCaseMock } from '@/shared/constants/testsVerbsMock.ts'
 
@@ -248,5 +249,115 @@ describe('getVocabularyByLesson', () => {
 
     expect(getVocabularyByLesson(items, 0)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     expect(getVocabularyByLesson(items, -1)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+  })
+})
+
+describe('shuffleArray - Edge Cases', () => {
+  it('returns empty array when given empty array', () => {
+    const result = shuffleArray([])
+    expect(result).toEqual([])
+    expect(result).toHaveLength(0)
+  })
+
+  it('returns single element in an array when given array with 1 element', () => {
+    const input = [42]
+    const result = shuffleArray(input)
+    expect(result).toEqual([42])
+    expect(result).toHaveLength(1)
+  })
+
+  it('returns array with 2 elements (may be shuffled)', () => {
+    const input = [1, 2]
+    const result = shuffleArray(input)
+    expect(result).toHaveLength(2)
+    expect(new Set(result)).toEqual(new Set([1, 2]))
+  })
+
+  it('contains all original elements after shuffling multiple elements', () => {
+    const input = [1, 2, 3, 4, 5]
+    const result = shuffleArray(input)
+    expect(result).toHaveLength(input.length)
+    expect(new Set(result)).toEqual(new Set(input))
+  })
+
+  it('does not mutate the original array', () => {
+    const input = [1, 2, 3, 4, 5]
+    const originalCopy = [...input]
+    shuffleArray(input)
+    expect(input).toEqual(originalCopy)
+  })
+
+  it('preserves all elements in correct quantities with multiple identical elements', () => {
+    const input = [1, 1, 2, 2, 3]
+    const result = shuffleArray(input)
+    expect(result.sort()).toEqual([1, 1, 2, 2, 3])
+  })
+
+  it('handles array of strings without errors', () => {
+    const input = ['apple', 'banana', 'cherry', 'date']
+    const result = shuffleArray(input)
+    expect(result).toHaveLength(input.length)
+    expect(new Set(result)).toEqual(new Set(input))
+  })
+
+  it('handles array of numbers without errors', () => {
+    const input = [10, 20, 30, 40, 50]
+    const result = shuffleArray(input)
+    expect(result).toHaveLength(input.length)
+    expect(new Set(result)).toEqual(new Set(input))
+  })
+
+  it('handles array of objects without errors', () => {
+    const input = [
+      { id: 1, name: 'Alice' },
+      { id: 2, name: 'Bob' },
+      { id: 3, name: 'Charlie' },
+    ]
+    const result = shuffleArray(input)
+    expect(result).toHaveLength(input.length)
+    expect(result).toEqual(expect.arrayContaining(input))
+  })
+
+  it('handles array of verb objects (from mock data) without errors', () => {
+    const input = verbsMock.slice(0, 3)
+    const result = shuffleArray(input)
+    expect(result).toHaveLength(input.length)
+    expect(result).toEqual(expect.arrayContaining(input))
+  })
+
+  it('handles mixed type array without errors', () => {
+    const input = [1, 'two', 3, true, null]
+    const result = shuffleArray(input)
+    expect(result).toHaveLength(input.length)
+    expect(new Set(result)).toEqual(new Set(input))
+  })
+
+  it('returns a new array instance, not the same reference', () => {
+    const input = [1, 2, 3]
+    const result = shuffleArray(input)
+    expect(result).not.toBe(input)
+  })
+
+  it('handles large arrays without errors', () => {
+    const input = Array.from({ length: 1000 }, (_, i) => i)
+    const result = shuffleArray(input)
+    expect(result).toHaveLength(1000)
+    expect(new Set(result)).toEqual(new Set(input))
+  })
+
+  it('handles array with undefined elements', () => {
+    const input = [1, undefined, 3]
+    const result = shuffleArray(input)
+    expect(result).toHaveLength(3)
+    expect(result).toContainEqual(undefined)
+  })
+
+  it('handles array with duplicate objects (by reference)', () => {
+    const obj = { value: 1 }
+    const input = [obj, obj, { value: 1 }]
+    const result = shuffleArray(input)
+    expect(result).toHaveLength(3)
+    expect(result[0]).toBe(obj)
+    expect(result[1]).toBe(obj)
   })
 })
