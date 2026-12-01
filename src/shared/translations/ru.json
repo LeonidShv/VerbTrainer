@@ -4,7 +4,8 @@
   },
   "menu": {
     "irregularVerbsA1": "Непр. глаголы - A1",
-    "articlesA1": "Артикли - A1"
+    "articlesA1": "Артикли - A1",
+    "lessons": "Уроки"
   },
   "vocabulary": {
     "lessonTitle": "Урок {lessonNum}, слова ({startIndex} - {endIndex})",
@@ -20,5 +21,10 @@
     "successTitle": "Отлично!",
     "successMessage": "Вы завершили это упражнение",
     "repeatButton": "Повторить упражнение"
+  },
+  "notFound": {
+    "title": "Страница не найдена",
+    "description": "Страница, которую вы ищете, не существует.",
+    "backToFirst": "Вернуться к первому уроку"
   }
 }

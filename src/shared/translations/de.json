@@ -4,7 +4,8 @@
   },
   "menu": {
     "irregularVerbsA1": "Unreg. Verben - A1",
-    "articlesA1": "Artikel - A1"
+    "articlesA1": "Artikel - A1",
+    "lessons": "Lektionen"
   },
   "vocabulary": {
     "lessonTitle": "Lektion {lessonNum}, Wörter ({startIndex} - {endIndex})",
@@ -20,5 +21,10 @@
     "successTitle": "Perfekt!",
     "successMessage": "Sie haben diese Übung abgeschlossen",
     "repeatButton": "Übung wiederholen"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Die Seite, die Sie suchen, existiert nicht.",
+    "backToFirst": "Zurück zur ersten Lektion"
   }
 }

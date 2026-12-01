@@ -4,7 +4,8 @@
   },
   "menu": {
     "irregularVerbsA1": "Неправ. дієслова - A1",
-    "articlesA1": "Артиклі - A1"
+    "articlesA1": "Артиклі - A1",
+    "lessons": "Уроки"
   },
   "vocabulary": {
     "lessonTitle": "Урок {lessonNum}, слова ({startIndex} - {endIndex})",
@@ -20,5 +21,10 @@
     "successTitle": "Чудово!",
     "successMessage": "Ви завершили цю вправу",
     "repeatButton": "Повторити вправу"
+  },
+  "notFound": {
+    "title": "Сторінка не знайдена",
+    "description": "Сторінка, яку ви шукаєте, не існує.",
+    "backToFirst": "Повернутися до першого уроку"
   }
 }
