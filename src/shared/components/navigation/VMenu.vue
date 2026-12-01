@@ -22,7 +22,7 @@
 
         <!-- Группы меню -->
         <el-menu-item-group v-for="group in item.children" :key="group.index" :title="group.label">
-          <el-menu-item v-for="subItem in group.children" :key="subItem.index" :index="subItem.index">
+          <el-menu-item v-for="subItem in group.children" :key="subItem.index" :index="subItem.index" @click="handleMenuItemClick(subItem.link)">
             <router-link v-if="subItem.link" :to="subItem.link" class="menu-link">
               {{ subItem.label }}
             </router-link>
@@ -50,6 +50,7 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
 import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { ArrowLeft, ArrowRight } from '@element-plus/icons-vue'
 import { ElMenu, ElSubMenu, ElMenuItem, ElMenuItemGroup, ElIcon } from 'element-plus'
 import { useWindowSize } from '@vueuse/core'
@@ -57,6 +58,7 @@ import 'element-plus/es/components/menu/style/css'
 import 'element-plus/es/components/icon/style/css'
 
 const { width } = useWindowSize()
+const router = useRouter()
 const MOBILE_BREAKPOINT = 768
 
 export interface MenuItem {
@@ -121,6 +123,13 @@ const handleSelect = (index: string, indexPath: string[]) => {
   emit('select', index, indexPath)
 }
 
+const handleMenuItemClick = (link: string | undefined) => {
+  if (link) {
+    router.push(link)
+  }
+}
+
+
 </script>
 
 <style scoped>
@@ -178,6 +187,7 @@ const handleSelect = (index: string, indexPath: string[]) => {
 .menu-link {
   color: inherit;
   text-decoration: none;
+  pointer-events: none;
 }
 
 .menu-link:hover {
