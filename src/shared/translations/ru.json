@@ -1,5 +1,19 @@
 {
   "common": {
     "lesson": "Урок"
+  },
+  "menu": {
+    "irregularVerbsA1": "Непр. глаголы - A1",
+    "articlesA1": "Артикли - A1"
+  },
+  "vocabulary": {
+    "lessonTitle": "Урок {lessonNum}, слова ({startIndex} - {endIndex})",
+    "translationQuestion": "Какой правильный перевод глагола",
+    "perfectFormQuestion": "Выберите правильную perfect форму для глагола"
+  },
+  "buttons": {
+    "checkAnswer": "Проверить ответ",
+    "next": "Далее",
+    "finish": "Завершить"
   }
 }

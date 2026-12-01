@@ -1,5 +1,19 @@
 {
   "common": {
     "lesson": "Урок"
+  },
+  "menu": {
+    "irregularVerbsA1": "Неправ. дієслова - A1",
+    "articlesA1": "Артиклі - A1"
+  },
+  "vocabulary": {
+    "lessonTitle": "Урок {lessonNum}, слова ({startIndex} - {endIndex})",
+    "translationQuestion": "Яка правильна переклад дієслова",
+    "perfectFormQuestion": "Виберіть правильну perfect форму для дієслова"
+  },
+  "buttons": {
+    "checkAnswer": "Перевірити відповідь",
+    "next": "Далі",
+    "finish": "Завершити"
   }
 }

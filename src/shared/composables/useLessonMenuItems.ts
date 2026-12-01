@@ -1,9 +1,12 @@
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { MenuItem } from '@/shared/components/navigation/VMenu.vue'
 
 const ITEMS_PER_LESSON = 10
 
 export function useLessonMenuItems<T>(vocabularyList: T[]) {
+  const { t } = useI18n()
+
   const lessonMenuItems = computed<MenuItem[]>(() => {
     const totalLessons = Math.ceil(vocabularyList.length / ITEMS_PER_LESSON)
     const items: MenuItem[] = []
@@ -14,7 +17,7 @@ export function useLessonMenuItems<T>(vocabularyList: T[]) {
 
       items.push({
         index: `1-${lessonNum}`,
-        label: `Урок ${lessonNum} (${startIndex + 1} - ${endIndex})`,
+        label: `${t('common.lesson')} ${lessonNum} (${startIndex + 1} - ${endIndex})`,
         link: `/unregel-verben-a1/${lessonNum}`,
       })
     }

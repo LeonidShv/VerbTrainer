@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import ChooseAnswer from '@/features/vocabulary/components/ChooseAnswer.vue'
 import VButton from '@/shared/components/button/VButton.vue'
 import { verbsA1 } from '@/shared/constants/verbsA1.ts'
 import { getVocabularyQuestions, getPerfectFormQuestions, getVocabularyByLesson } from '@/features/vocabulary/helpers'
 
 const route = useRoute()
+const { locale, t } = useI18n()
 const currentTranslationIndex = ref(0)
 const currentPerfectIndex = ref(0)
 
@@ -17,8 +19,20 @@ const lessonNumber = computed(() => {
 
 const lessonVerbs = computed(() => getVocabularyByLesson(verbsA1, lessonNumber.value))
 
-const translationQuestions = computed(() => getVocabularyQuestions(lessonVerbs.value, 'ru'))
-const perfectQuestions = computed(() => getPerfectFormQuestions(lessonVerbs.value))
+const translationQuestions = computed(() =>
+  getVocabularyQuestions(
+    lessonVerbs.value,
+    locale.value,
+    t('vocabulary.translationQuestion'),
+  ),
+)
+
+const perfectQuestions = computed(() =>
+  getPerfectFormQuestions(
+    lessonVerbs.value,
+    t('vocabulary.perfectFormQuestion'),
+  ),
+)
 
 const currentQuestion = computed(() => translationQuestions.value[currentTranslationIndex.value])
 const currentPerfectQuestion = computed(() => perfectQuestions.value[currentPerfectIndex.value])

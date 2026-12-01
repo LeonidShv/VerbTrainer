@@ -1,5 +1,19 @@
 {
   "common": {
     "lesson": "Lektion"
+  },
+  "menu": {
+    "irregularVerbsA1": "Unreg. Verben - A1",
+    "articlesA1": "Artikel - A1"
+  },
+  "vocabulary": {
+    "lessonTitle": "Lektion {lessonNum}, Wörter ({startIndex} - {endIndex})",
+    "translationQuestion": "Welche ist die richtige Übersetzung des Verbs",
+    "perfectFormQuestion": "Wählen Sie die richtige Perfektform für das Verb"
+  },
+  "buttons": {
+    "checkAnswer": "Antwort überprüfen",
+    "next": "Nächster",
+    "finish": "Fertig"
   }
 }

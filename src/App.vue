@@ -22,6 +22,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { RouterView } from 'vue-router'
 import { Location, Menu as IconMenu } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
@@ -30,13 +31,13 @@ import { verbsA1 } from '@/shared/constants/verbsA1.ts'
 import { useLessonMenuItems } from '@/shared/composables/useLessonMenuItems'
 import type { MenuItem } from '@/shared/components/navigation/VMenu.vue'
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const { lessonMenuItems } = useLessonMenuItems(verbsA1)
 
-const menuItems: MenuItem[] = [
+const menuItems = computed<MenuItem[]>(() => [
   {
     index: '1',
-    label: 'Unregel Verben - A1',
+    label: t('menu.irregularVerbsA1'),
     icon: Location,
     children: [
       {
@@ -47,11 +48,11 @@ const menuItems: MenuItem[] = [
   },
   {
     index: '2',
-    label: 'Artikles - A1',
+    label: t('menu.articlesA1'),
     icon: IconMenu,
     disabled: true,
   },
-]
+])
 </script>
 
 <style scoped>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import VButton from '@/shared/components/button/VButton.vue'
 
 export interface Question {
@@ -23,6 +24,7 @@ const emit = defineEmits<{
     next: []
 }>()
 
+const { t } = useI18n()
 const selectedAnswer = ref<string | null>(null)
 const isChecked = ref(false)
 const isCorrect = ref(false)
@@ -73,10 +75,10 @@ const handleNext = () => {
         <div class="card-footer">
             <VButton v-if="!isChecked" type="primary" block size="large" :disabled="selectedAnswer === null"
                 @click="checkAnswer">
-                Проверить ответ
+                {{ t('buttons.checkAnswer') }}
             </VButton>
             <VButton v-else type="primary" block size="large" @click="handleNext">
-                {{ currentIndex + 1 >= total ? 'Завершить' : 'Далее' }}
+                {{ currentIndex + 1 >= total ? t('buttons.finish') : t('buttons.next') }}
             </VButton>
         </div>
     </div>

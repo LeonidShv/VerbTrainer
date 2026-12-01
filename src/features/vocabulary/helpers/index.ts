@@ -24,6 +24,7 @@ export function shuffleArray<T>(array: T[]): T[] {
 export function getVocabularyQuestions(
   verbs: Verb[],
   lang: unknown = DEFAULT_LANGUAGE,
+  translationQuestionStart: string,
 ): Question[] {
   let validLang: AvailableLanguage
 
@@ -45,14 +46,17 @@ export function getVocabularyQuestions(
     const shuffledAnswers = shuffleArray(answers)
 
     return {
-      text: `Какой правильный перевод глагола "${verb.infinitive}"?`,
+      text: `${translationQuestionStart} "${verb.infinitive}"?`,
       answers: shuffledAnswers,
       correctAnswerId: correctAnswer || '',
     }
   })
 }
 
-export function getPerfectFormQuestions(verbs: Verb[]): Question[] {
+export function getPerfectFormQuestions(
+  verbs: Verb[],
+  perfectFormQuestionStart: string,
+): Question[] {
   return verbs.map((verb) => {
     const correctAnswer = verb.perfect?.trim()
     const wrongAnswers = verb.wrongPerfect?.filter((answer) => answer && answer.trim()) ?? []
@@ -61,7 +65,7 @@ export function getPerfectFormQuestions(verbs: Verb[]): Question[] {
     const shuffledAnswers = shuffleArray(answers)
 
     return {
-      text: `Выберите правильную perfect форму для глагола "${verb.infinitive}"`,
+      text: `${perfectFormQuestionStart} "${verb.infinitive}"`,
       answers: shuffledAnswers,
       correctAnswerId: correctAnswer || '',
     }
