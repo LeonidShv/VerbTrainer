@@ -41,6 +41,7 @@ const menuItems = computed<MenuItem[]>(() => [
     children: [
       {
         index: 'lessons',
+        label: t('menu.lessons'),
         children: lessonMenuItems.value,
       },
     ],

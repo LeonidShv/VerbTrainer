@@ -33,8 +33,8 @@ const perfectQuestions = computed(() =>
   ),
 )
 
-const currentQuestion = computed(() => translationQuestions.value[currentTranslationIndex.value])
-const currentPerfectQuestion = computed(() => perfectQuestions.value[currentPerfectIndex.value])
+const currentQuestion = computed(() => translationQuestions.value[currentTranslationIndex.value]!)
+const currentPerfectQuestion = computed(() => perfectQuestions.value[currentPerfectIndex.value]!)
 
 const handleTranslationNext = () => {
   currentTranslationIndex.value++
