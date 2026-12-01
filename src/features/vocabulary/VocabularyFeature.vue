@@ -90,16 +90,7 @@ const handlePerfectRestart = () => {
 }
 
 .cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
-  gap: 32px;
   max-width: 1200px;
   margin: 0 auto;
-}
-
-@media (max-width: 1200px) {
-  .cards-grid {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

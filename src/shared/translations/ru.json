@@ -15,5 +15,10 @@
     "checkAnswer": "Проверить ответ",
     "next": "Далее",
     "finish": "Завершить"
+  },
+  "exercise": {
+    "successTitle": "Отлично!",
+    "successMessage": "Вы завершили это упражнение",
+    "repeatButton": "Повторить упражнение"
   }
 }

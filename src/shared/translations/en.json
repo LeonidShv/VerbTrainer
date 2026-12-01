@@ -15,5 +15,10 @@
     "checkAnswer": "Check Answer",
     "next": "Next",
     "finish": "Finish"
+  },
+  "exercise": {
+    "successTitle": "Perfect!",
+    "successMessage": "You completed this exercise",
+    "repeatButton": "Repeat exercise"
   }
 }

@@ -15,5 +15,10 @@
     "checkAnswer": "Перевірити відповідь",
     "next": "Далі",
     "finish": "Завершити"
+  },
+  "exercise": {
+    "successTitle": "Чудово!",
+    "successMessage": "Ви завершили цю вправу",
+    "repeatButton": "Повторити вправу"
   }
 }

@@ -103,10 +103,10 @@ const handleRestart = () => {
         <template v-else>
             <div class="success-message">
                 <div class="success-icon">✨</div>
-                <h2>Отлично!</h2>
-                <p>Вы завершили это упражнение</p>
+                <h2>{{ t('exercise.successTitle') }}</h2>
+                <p>{{ t('exercise.successMessage') }}</p>
                 <VButton type="primary" block size="large" @click="handleRestart">
-                    Повторить упражнение
+                    {{ t('exercise.repeatButton') }}
                 </VButton>
             </div>
         </template>
@@ -149,6 +149,7 @@ const handleRestart = () => {
 .question-text {
     margin: 0;
     font-size: 20px;
+    min-height: 60px;
     font-weight: 700;
     color: #1f2937;
     line-height: 1.5;
