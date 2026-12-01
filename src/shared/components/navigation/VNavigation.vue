@@ -6,17 +6,18 @@
       </div>
     </div>
     <VMenu :items="items" :collapse="isCollapse" default-active="2" @open="handleOpen" @close="handleClose"
-      @select="handleSelect" @toggle="isCollapse = !isCollapse" />
+      @select="handleSelect" @toggle="handleToggle" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import type { PropType } from 'vue'
 
 import 'element-plus/es/components/icon/style/css'
 import VMenu from '@/shared/components/navigation/VMenu.vue'
 import type { MenuItem } from '@/shared/components/navigation/VMenu.vue'
+import { useIsMobile } from '@/shared/composables/useIsMobile'
 
 defineProps({
   items: {
@@ -25,7 +26,15 @@ defineProps({
   },
 })
 
-const isCollapse = ref(true)
+const { isMobile } = useIsMobile()
+const userPreference = ref<boolean | null>(null)
+
+const isCollapse = computed(() => {
+  if (userPreference.value !== null) {
+    return userPreference.value
+  }
+  return isMobile.value
+})
 
 const handleOpen = (key: string, keyPath: string[]) => {
   console.log('Menu opened:', key, keyPath)
@@ -37,6 +46,10 @@ const handleClose = (key: string, keyPath: string[]) => {
 
 const handleSelect = (index: string, indexPath: string[]) => {
   console.log('Menu item selected:', index, indexPath)
+}
+
+const handleToggle = () => {
+  userPreference.value = !isCollapse.value
 }
 </script>
 
