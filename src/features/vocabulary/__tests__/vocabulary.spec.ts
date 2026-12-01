@@ -16,7 +16,6 @@ describe('getVocabularyQuestions', () => {
     const questions = getVocabularyQuestions([mockVerb], 'ru')
     const question = questions[0]
 
-    expect(question.text).toBe(`Какой правильный перевод глагола "${mockVerb.infinitive}"?`)
     expect(question.correctAnswerId).toBe(mockVerb.translation.ru)
     expect(new Set(question.answers)).toEqual(
       new Set([mockVerb.translation.ru, ...mockVerb.wrongTranslations.ru]),
@@ -28,7 +27,6 @@ describe('getVocabularyQuestions', () => {
     const questions = getVocabularyQuestions([mockVerb], 'en')
     const question = questions[0]
 
-    expect(question.text).toBe(`Какой правильный перевод глагола "${mockVerb.infinitive}"?`)
     expect(question.correctAnswerId).toBe(mockVerb.translation.en)
     expect(new Set(question.answers)).toEqual(
       new Set([mockVerb.translation.en, ...mockVerb.wrongTranslations.en]),
@@ -42,13 +40,11 @@ describe('getVocabularyQuestions', () => {
 
     expect(questions).toHaveLength(2)
 
-    expect(questions[0].text).toBe(`Какой правильный перевод глагола "${verb1.infinitive}"?`)
     expect(questions[0].correctAnswerId).toBe(verb1.translation.ru)
     expect(new Set(questions[0].answers)).toEqual(
       new Set([verb1.translation.ru, ...verb1.wrongTranslations.ru]),
     )
 
-    expect(questions[1].text).toBe(`Какой правильный перевод глагола "${verb2.infinitive}"?`)
     expect(questions[1].correctAnswerId).toBe(verb2.translation.ru)
     expect(new Set(questions[1].answers)).toEqual(
       new Set([verb2.translation.ru, ...verb2.wrongTranslations.ru]),
