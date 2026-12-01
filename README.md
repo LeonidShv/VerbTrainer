@@ -6,11 +6,11 @@ An interactive web application for learning German irregular verbs (unregelmäß
 
 - **Vue 3** - Progressive JavaScript framework
 - **TypeScript** - Type-safe development
+- **Element Plus** - UI component library
+- **Vue i18n** - Internationalization
 - **Vite** - Next generation build tool
 - **Pinia** - State management
-- **Element Plus** - UI component library
-- **Vue Router** - Client-side routing
-- **Vue i18n** - Internationalization
+- **Vitest** - Unit testing framework with Vue Test Utils
 
 ## Live Demo
 
@@ -30,4 +30,9 @@ npm install
 ### Run development server
 ```sh
 npm run dev
+```
+
+### Run tests with UI:
+```sh
+npm run test:unit:ui
 ```
