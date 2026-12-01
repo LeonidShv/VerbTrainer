@@ -5,7 +5,6 @@
     </aside>
     <main class="app-content">
       <header class="content-header">
-        <span class="test-translation">{{ $t('common.lesson') }}</span>
         <select v-model="locale" class="language-select">
           <option value="en">English</option>
           <option value="ru">Русский</option>
@@ -24,7 +23,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterView } from 'vue-router'
-import { Location, Menu as IconMenu } from '@element-plus/icons-vue'
+import { Notebook, Menu as IconMenu } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import VNavigation from '@/shared/components/navigation/VNavigation.vue'
 import { verbsA1 } from '@/shared/constants/verbsA1.ts'
@@ -38,7 +37,7 @@ const menuItems = computed<MenuItem[]>(() => [
   {
     index: '1',
     label: t('menu.irregularVerbsA1'),
-    icon: Location,
+    icon: Notebook,
     children: [
       {
         index: 'lessons',
@@ -92,6 +91,7 @@ const menuItems = computed<MenuItem[]>(() => [
   cursor: pointer;
   background-color: #fff;
   transition: border-color 0.3s;
+  margin-left: auto;
 }
 
 .language-select:hover {
