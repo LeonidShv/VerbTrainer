@@ -15,7 +15,13 @@
       <div class="content-body">
         <RouterView />
       </div>
-      <footer class="content-footer"></footer>
+      <footer class="content-footer">
+        <div class="footer-content">
+          <p class="footer-text">
+            Web developer - <a href="https://github.com/LeonidShv" target="_blank" rel="noopener noreferrer">Leonid Shvab</a>
+          </p>
+        </div>
+      </footer>
     </main>
   </div>
 </template>
@@ -116,5 +122,30 @@ const menuItems = computed<MenuItem[]>(() => [
   border-top: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.05);
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.footer-content {
+  margin-left: auto;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.footer-text a {
+  color: #409eff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-text a:hover {
+  color: #66b1ff;
+  text-decoration: underline;
 }
 </style>

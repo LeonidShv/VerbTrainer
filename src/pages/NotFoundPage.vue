@@ -29,8 +29,7 @@ const handleGoHome = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  padding: 20px;
+  padding: 80px 20px 20px;
 }
 
 .not-found-content {
