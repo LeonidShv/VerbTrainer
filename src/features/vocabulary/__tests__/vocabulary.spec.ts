@@ -7,7 +7,7 @@ import {
   getVocabularyByLesson,
   _getTotalLessons,
 } from '@/features/vocabulary/helpers'
-import { verbsMock, verbsEdgeCaseMock } from '@/features/vocabulary/__tests__/verbsMock'
+import { verbsMock, verbsEdgeCaseMock } from '@/shared/constants/testsVerbsMock.ts'
 
 describe('getVocabularyQuestions', () => {
   it('generates correct question object for single verb with ru language', () => {
@@ -249,21 +249,4 @@ describe('getVocabularyByLesson', () => {
     expect(getVocabularyByLesson(items, 0)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     expect(getVocabularyByLesson(items, -1)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
   })
-
-  // it('calculates total lessons correctly for 83 items', () => {
-  //   expect(getTotalLessons(83)).toBe(9)
-  // })
-
-  // it('calculates total lessons correctly for 100 items', () => {
-  //   expect(getTotalLessons(100)).toBe(10)
-  // })
-
-  // it('calculates total lessons correctly for 10 items', () => {
-  //   expect(getTotalLessons(10)).toBe(1)
-  // })
-
-  // it('handles empty vocabulary list', () => {
-  //   expect(getTotalLessons(0)).toBe(0)
-  //   expect(getVocabularyByLesson([], 1)).toEqual([])
-  // })
 })
