@@ -31,7 +31,6 @@ const menuItems: MenuItem[] = [
     children: [
       {
         index: 'lessons',
-        label: 'Уроки',
         children: lessonMenuItems.value,
       },
     ],

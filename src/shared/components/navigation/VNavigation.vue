@@ -5,8 +5,7 @@
         {{ isCollapse ? 'D' : 'LernDeutsch' }}
       </div>
     </div>
-    <VMenu :items="items" :collapse="isCollapse" :default-active="activeMenuIndex" @open="handleOpen"
-      @close="handleClose" @select="handleSelect" @toggle="handleToggle" />
+    <VMenu :items="items" :collapse="isCollapse" :default-active="activeMenuIndex" @toggle="handleToggle" />
   </div>
 </template>
 
@@ -44,18 +43,6 @@ const activeMenuIndex = computed(() => {
   }
   return '1-1'
 })
-
-const handleOpen = (key: string, keyPath: string[]) => {
-  console.log('Menu opened:', key, keyPath)
-}
-
-const handleClose = (key: string, keyPath: string[]) => {
-  console.log('Menu closed:', key, keyPath)
-}
-
-const handleSelect = (index: string, indexPath: string[]) => {
-  console.log('Menu item selected:', index, indexPath)
-}
 
 const handleToggle = () => {
   userPreference.value = !isCollapse.value
