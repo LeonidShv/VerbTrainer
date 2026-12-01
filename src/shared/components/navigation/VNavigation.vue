@@ -1,5 +1,5 @@
 <template>
-  <div class="navigation-feature" :class="{ 'mobile-overlay': isMobile && !isCollapse }">
+  <div ref="navigationRef" class="navigation-feature" :class="{ 'mobile-overlay': isMobile && !isCollapse }">
     <div class="navigation-header">
       <div class="logo" :class="{ 'logo-сollapse': isCollapse }">
         {{ isCollapse ? 'D' : 'LernDeutsch' }}
@@ -10,7 +10,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import type { PropType } from 'vue'
 import { useRoute } from 'vue-router'
 
@@ -29,6 +29,7 @@ defineProps({
 const route = useRoute()
 const { isMobile } = useIsMobile()
 const userPreference = ref<boolean | null>(null)
+const navigationRef = ref<HTMLDivElement>()
 
 const isCollapse = computed(() => {
   if (userPreference.value !== null) {
@@ -47,6 +48,20 @@ const activeMenuIndex = computed(() => {
 const handleToggle = () => {
   userPreference.value = !isCollapse.value
 }
+
+const handleClickOutside = (event: MouseEvent) => {
+  if (isMobile.value && navigationRef.value && !navigationRef.value.contains(event.target as Node)) {
+    userPreference.value = true
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
 </script>
 
 <style scoped>
