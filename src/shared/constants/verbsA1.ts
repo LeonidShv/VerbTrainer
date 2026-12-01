@@ -1,155 +1,5 @@
 export const verbsA1 = [
   {
-    infinitive: 'abbiegen',
-    perfect: 'ist abgebogen',
-    translation: {
-      ru: 'поворачивать',
-      uk: 'повертати',
-      en: 'to turn',
-    },
-    wrongTranslations: {
-      ru: ['бежать', 'идти', 'стоять'],
-      uk: ['бігти', 'йти', 'стояти'],
-      en: ['to run', 'to go', 'to stand'],
-    },
-    wrongPerfect: ['ist abbiegt', 'hat abbiegen', 'ist abbiegen', 'hat abgebogen'],
-  },
-  {
-    infinitive: 'abfahren',
-    perfect: 'ist abgefahren',
-    translation: {
-      ru: 'отправляться (на машине)',
-      uk: 'вирушати (на машині)',
-      en: 'to depart (by car)',
-    },
-    wrongTranslations: {
-      ru: ['приезжать', 'останавливаться', 'пересаживаться'],
-      uk: ['приїжджати', 'зупинятися', 'пересідати'],
-      en: ['to arrive', 'to stop', 'to change trains'],
-    },
-    wrongPerfect: ['ist abfahren', 'hat abfahren', 'ist abgefahrt', 'hat abgefahrt'],
-  },
-  {
-    infinitive: 'abgeben',
-    perfect: 'hat abgegeben',
-    translation: {
-      ru: 'сдавать',
-      uk: 'здавати',
-      en: 'to hand in',
-    },
-    wrongTranslations: {
-      ru: ['получать', 'сохранять', 'искать'],
-      uk: ['отримувати', 'зберігати', 'шукати'],
-      en: ['to receive', 'to keep', 'to search'],
-    },
-    wrongPerfect: ['ist abgegeben', 'hat abgeben', 'ist abgeben', 'hat abgegebt'],
-  },
-  {
-    infinitive: 'anerkennen',
-    perfect: 'hat anerkannt',
-    translation: {
-      ru: 'признавать',
-      uk: 'визнавати',
-      en: 'to acknowledge',
-    },
-    wrongTranslations: {
-      ru: ['отрицать', 'скрывать', 'объяснять'],
-      uk: ['заперечувати', 'приховувати', 'пояснювати'],
-      en: ['to deny', 'to hide', 'to explain'],
-    },
-    wrongPerfect: ['ist anerkannt', 'hat anerkennen', 'ist anerkennen', 'hat anergekannt'],
-  },
-  {
-    infinitive: 'anfangen',
-    perfect: 'hat angefangen',
-    translation: {
-      ru: 'начинать',
-      uk: 'починати',
-      en: 'to begin',
-    },
-    wrongTranslations: {
-      ru: ['заканчивать', 'продолжать', 'откладывать'],
-      uk: ['закінчувати', 'продовжувати', 'відкладати'],
-      en: ['to finish', 'to continue', 'to postpone'],
-    },
-    wrongPerfect: ['ist angefangen', 'hat anfangen', 'ist anfangen', 'hat angefangt'],
-  },
-  {
-    infinitive: 'anhalten',
-    perfect: 'hat angehalten',
-    translation: {
-      ru: 'останавливать',
-      uk: 'зупиняти',
-      en: 'to stop',
-    },
-    wrongTranslations: {
-      ru: ['ускорять', 'парковать', 'ремонтировать'],
-      uk: ['прискорювати', 'паркувати', 'ремонтувати'],
-      en: ['to speed up', 'to park', 'to repair'],
-    },
-    wrongPerfect: ['hat anhalten', 'ist anhalten', 'hat angehaltet', 'hat geanhalten'],
-  },
-  {
-    infinitive: 'ankommen',
-    perfect: 'ist angekommen',
-    translation: {
-      ru: 'приезжать',
-      uk: 'приїжджати',
-      en: 'to arrive',
-    },
-    wrongTranslations: {
-      ru: ['уезжать', 'ждать', 'теряться'],
-      uk: ['від’їжджати', 'чекати', 'губитися'],
-      en: ['to depart', 'to wait', 'to get lost'],
-    },
-    wrongPerfect: ['hat angekommen', 'ist ankommen', 'hat ankommen', 'ist angekommt'],
-  },
-  {
-    infinitive: 'abnehmen',
-    perfect: 'hat abgenommen',
-    translation: {
-      ru: 'снимать',
-      uk: 'знімати',
-      en: 'to take off',
-    },
-    wrongTranslations: {
-      ru: ['прикреплять', 'хранить', 'ломать'],
-      uk: ['прикріплювати', 'зберігати', 'ламати'],
-      en: ['to attach', 'to keep', 'to break'],
-    },
-    wrongPerfect: ['ist abgenommen', 'hat abnehmen', 'ist abnehmen', 'hat abgenimmt'],
-  },
-  {
-    infinitive: 'anrufen',
-    perfect: 'hat angerufen',
-    translation: {
-      ru: 'звонить',
-      uk: 'телефонувати',
-      en: 'to call',
-    },
-    wrongTranslations: {
-      ru: ['писать', 'слушать', 'молчать'],
-      uk: ['писати', 'слухати', 'мовчати'],
-      en: ['to write', 'to listen', 'to stay silent'],
-    },
-    wrongPerfect: ['ist angerufen', 'hat anrufen', 'ist anrufen', 'hat angeruft'],
-  },
-  {
-    infinitive: 'anziehen',
-    perfect: 'hat angezogen',
-    translation: {
-      ru: 'надевать',
-      uk: 'надягати',
-      en: 'to put on',
-    },
-    wrongTranslations: {
-      ru: ['снимать одежду', 'стирать одежду', 'покупать одежду'],
-      uk: ['знімати одяг', 'прати одяг', 'купувати одяг'],
-      en: ['to take off clothes', 'to wash clothes', 'to buy clothes'],
-    },
-    wrongPerfect: ['ist angezogen', 'hat anziehen', 'ist anziehen', 'hat angezieht'],
-  },
-  {
     infinitive: 'aufstehen',
     perfect: 'ist aufgestanden',
     translation: {
@@ -165,96 +15,6 @@ export const verbsA1 = [
     wrongPerfect: ['hat aufgestanden', 'ist aufstehen', 'hat aufstehen', 'ist aufgesteht'],
   },
   {
-    infinitive: 'ausfallen',
-    perfect: 'ist ausgefallen',
-    translation: {
-      ru: 'выпадать',
-      uk: 'випадати',
-      en: 'to fall out',
-    },
-    wrongTranslations: {
-      ru: ['вырастать', 'заполнять', 'закрывать'],
-      uk: ['виростати', 'заповнювати', 'закривати'],
-      en: ['to grow', 'to fill in', 'to close'],
-    },
-    wrongPerfect: ['hat ausgefallen', 'ist ausfallen', 'hat ausfallen', 'ist ausgefallt'],
-  },
-  {
-    infinitive: 'ausgehen',
-    perfect: 'ist ausgegangen',
-    translation: {
-      ru: 'выходить',
-      uk: 'виходити',
-      en: 'to go out',
-    },
-    wrongTranslations: {
-      ru: ['входить', 'оставаться дома', 'возвращаться'],
-      uk: ['заходити', 'залишатися вдома', 'повертатися'],
-      en: ['to come in', 'to stay home', 'to return'],
-    },
-    wrongPerfect: ['hat ausgegangen', 'ist ausgehen', 'hat ausgehen', 'ist ausgegeht'],
-  },
-  {
-    infinitive: 'aussehen',
-    perfect: 'hat ausgesehen',
-    translation: {
-      ru: 'выглядеть',
-      uk: 'виглядати',
-      en: 'to look',
-    },
-    wrongTranslations: {
-      ru: ['пахнуть', 'звучать', 'чувствовать'],
-      uk: ['пахнути', 'звучати', 'відчувати'],
-      en: ['to smell', 'to sound', 'to feel'],
-    },
-    wrongPerfect: ['ist ausgesehen', 'hat aussehen', 'ist aussehen', 'hat ausgeseht'],
-  },
-  {
-    infinitive: 'beginnen',
-    perfect: 'hat begonnen',
-    translation: {
-      ru: 'начинать',
-      uk: 'починати',
-      en: 'to begin',
-    },
-    wrongTranslations: {
-      ru: ['останавливать', 'повторять', 'завершать'],
-      uk: ['зупиняти', 'повторювати', 'завершувати'],
-      en: ['to stop', 'to repeat', 'to finish'],
-    },
-    wrongPerfect: ['ist begonnen', 'hat beginnen', 'ist beginnen', 'hat gebegonnen'],
-  },
-  {
-    infinitive: 'bekommen',
-    perfect: 'hat bekommen',
-    translation: {
-      ru: 'получать',
-      uk: 'отримувати',
-      en: 'to receive',
-    },
-    wrongTranslations: {
-      ru: ['отдавать', 'продавать', 'терять'],
-      uk: ['віддавати', 'продавати', 'губити'],
-      en: ['to give away', 'to sell', 'to lose'],
-    },
-    wrongPerfect: ['ist bekommen', 'hat bekamen', 'ist bekamen', 'hat gebekommen'],
-  },
-  {
-    infinitive: 'beraten',
-    perfect: 'hat beraten',
-    translation: {
-      ru: 'советовать',
-      uk: 'радити',
-      en: 'to advise',
-    },
-    wrongTranslations: {
-      ru: ['спрашивать', 'отвечать', 'обещать'],
-      uk: ['питати', 'відповідати', 'обіцяти'],
-      en: ['to ask', 'to answer', 'to promise'],
-    },
-    wrongPerfect: ['ist beraten', 'hat gebraten', 'hat beratet', 'hat geberaten'],
-  },
-  {
     infinitive: 'bleiben',
     perfect: 'ist geblieben',
     translation: {
@@ -268,66 +28,6 @@ export const verbsA1 = [
       en: ['to leave', 'to return', 'to move house'],
     },
     wrongPerfect: ['hat geblieben', 'ist bleiben', 'hat bleiben', 'ist gebleibt'],
-  },
-  {
-    infinitive: 'bringen',
-    perfect: 'hat gebracht',
-    translation: {
-      ru: 'приносить',
-      uk: 'приносити',
-      en: 'to bring',
-    },
-    wrongTranslations: {
-      ru: ['получать', 'терять', 'продавать'],
-      uk: ['отримувати', 'губити', 'продавати'],
-      en: ['to receive', 'to lose', 'to sell'],
-    },
-    wrongPerfect: ['ist gebracht', 'hat bringen', 'ist bringen', 'hat gebringt'],
-  },
-  {
-    infinitive: 'einladen',
-    perfect: 'hat eingeladen',
-    translation: {
-      ru: 'приглашать',
-      uk: 'запрошувати',
-      en: 'to invite',
-    },
-    wrongTranslations: {
-      ru: ['отказывать', 'искать', 'спрашивать'],
-      uk: ['відмовляти', 'шукати', 'питати'],
-      en: ['to refuse', 'to search', 'to ask'],
-    },
-    wrongPerfect: ['ist eingeladen', 'hat einladen', 'ist einladen', 'hat eingeladet'],
-  },
-  {
-    infinitive: 'einschlafen',
-    perfect: 'ist eingeschlafen',
-    translation: {
-      ru: 'засыпать',
-      uk: 'засинати',
-      en: 'to fall asleep',
-    },
-    wrongTranslations: {
-      ru: ['просыпаться', 'вставать', 'работать'],
-      uk: ['прокидатися', 'вставати', 'працювати'],
-      en: ['to wake up', 'to get up', 'to work'],
-    },
-    wrongPerfect: ['hat eingeschlafen', 'ist einschlafen', 'hat einschlafen', 'ist einschlaft'],
-  },
-  {
-    infinitive: 'eintragen',
-    perfect: 'hat eingetragen',
-    translation: {
-      ru: 'вносить',
-      uk: 'вносити',
-      en: 'to enter',
-    },
-    wrongTranslations: {
-      ru: ['стирать', 'рисовать', 'читать'],
-      uk: ['стирати', 'малювати', 'читати'],
-      en: ['to erase', 'to draw', 'to read'],
-    },
-    wrongPerfect: ['ist eingetragen', 'hat eintragen', 'ist eintragen', 'hat eingetragt'],
   },
   {
     infinitive: 'essen',
@@ -375,6 +75,141 @@ export const verbsA1 = [
     wrongPerfect: ['ist ferngesehen', 'hat fernsehen', 'ist fernsehen', 'hat ferngeseht'],
   },
   {
+    infinitive: 'gehen',
+    perfect: 'ist gegangen',
+    translation: {
+      ru: 'идти',
+      uk: 'йти',
+      en: 'to go',
+    },
+    wrongTranslations: {
+      ru: ['сидеть', 'рисовать', 'читать'],
+      uk: ['сидіти', 'малювати', 'читати'],
+      en: ['to sit', 'to draw', 'to read'],
+    },
+    wrongPerfect: ['hat gegangen', 'ist gehen', 'hat gehen', 'ist geht'],
+  },
+  {
+    infinitive: 'kommen',
+    perfect: 'ist gekommen',
+    translation: {
+      ru: 'приходить',
+      uk: 'приходити',
+      en: 'to come',
+    },
+    wrongTranslations: {
+      ru: ['уходить', 'ждать', 'останавливаться'],
+      uk: ['йти геть', 'чекати', 'зупинятися'],
+      en: ['to leave', 'to wait', 'to stop'],
+    },
+    wrongPerfect: ['hat gekommen', 'ist kommen', 'hat kommen', 'ist gekommt'],
+  },
+  {
+    infinitive: 'lesen',
+    perfect: 'hat gelesen',
+    translation: {
+      ru: 'читать',
+      uk: 'читати',
+      en: 'to read',
+    },
+    wrongTranslations: {
+      ru: ['писать', 'слушать', 'рисовать'],
+      uk: ['писати', 'слухати', 'малювати'],
+      en: ['to write', 'to listen', 'to draw'],
+    },
+    wrongPerfect: ['ist gelesen', 'hat lesen', 'ist lesen', 'hat gelest'],
+  },
+  {
+    infinitive: 'schlafen',
+    perfect: 'hat geschlafen',
+    translation: {
+      ru: 'спать',
+      uk: 'спати',
+      en: 'to sleep',
+    },
+    wrongTranslations: {
+      ru: ['работать', 'гулять', 'готовить'],
+      uk: ['працювати', 'гуляти', 'готувати'],
+      en: ['to work', 'to walk', 'to cook'],
+    },
+    wrongPerfect: ['ist geschlafen', 'hat schlafen', 'ist schlafen', 'hat geschlaft'],
+  },
+  {
+    infinitive: 'sehen',
+    perfect: 'hat gesehen',
+    translation: {
+      ru: 'видеть',
+      uk: 'бачити',
+      en: 'to see',
+    },
+    wrongTranslations: {
+      ru: ['слышать', 'чувствовать запах', 'пробовать на вкус'],
+      uk: ['чути', 'відчувати запах', 'куштувати'],
+      en: ['to hear', 'to smell', 'to taste'],
+    },
+    wrongPerfect: ['ist gesehen', 'hat sehen', 'ist sehen', 'hat geseht'],
+  },
+  {
+    infinitive: 'trinken',
+    perfect: 'hat getrunken',
+    translation: {
+      ru: 'пить',
+      uk: 'пити',
+      en: 'to drink',
+    },
+    wrongTranslations: {
+      ru: ['есть', 'готовить', 'покупать'],
+      uk: ['їсти', 'готувати', 'купувати'],
+      en: ['to eat', 'to cook', 'to buy'],
+    },
+    wrongPerfect: ['ist getrunken', 'hat trinken', 'ist trinken', 'hat getrinkt'],
+  },
+  {
+    infinitive: 'anfangen',
+    perfect: 'hat angefangen',
+    translation: {
+      ru: 'начинать',
+      uk: 'починати',
+      en: 'to begin',
+    },
+    wrongTranslations: {
+      ru: ['заканчивать', 'продолжать', 'откладывать'],
+      uk: ['закінчувати', 'продовжувати', 'відкладати'],
+      en: ['to finish', 'to continue', 'to postpone'],
+    },
+    wrongPerfect: ['ist angefangen', 'hat anfangen', 'ist anfangen', 'hat angefangt'],
+  },
+  {
+    infinitive: 'beginnen',
+    perfect: 'hat begonnen',
+    translation: {
+      ru: 'начинать',
+      uk: 'починати',
+      en: 'to begin',
+    },
+    wrongTranslations: {
+      ru: ['останавливать', 'повторять', 'завершать'],
+      uk: ['зупиняти', 'повторювати', 'завершувати'],
+      en: ['to stop', 'to repeat', 'to finish'],
+    },
+    wrongPerfect: ['ist begonnen', 'hat beginnen', 'ist beginnen', 'hat gebegonnen'],
+  },
+  {
+    infinitive: 'bringen',
+    perfect: 'hat gebracht',
+    translation: {
+      ru: 'приносить',
+      uk: 'приносити',
+      en: 'to bring',
+    },
+    wrongTranslations: {
+      ru: ['получать', 'терять', 'продавать'],
+      uk: ['отримувати', 'губити', 'продавати'],
+      en: ['to receive', 'to lose', 'to sell'],
+    },
+    wrongPerfect: ['ist gebracht', 'hat bringen', 'ist bringen', 'hat gebringt'],
+  },
+  {
     infinitive: 'finden',
     perfect: 'hat gefunden',
     translation: {
@@ -420,6 +255,501 @@ export const verbsA1 = [
     wrongPerfect: ['ist gegeben', 'hat geben', 'ist geben', 'hat gegebt'],
   },
   {
+    infinitive: 'haben',
+    perfect: 'hat gehabt',
+    translation: {
+      ru: 'иметь',
+      uk: 'мати',
+      en: 'to have',
+    },
+    wrongTranslations: {
+      ru: ['терять', 'искать', 'покупать'],
+      uk: ['губити', 'шукати', 'купувати'],
+      en: ['to lose', 'to search', 'to buy'],
+    },
+    wrongPerfect: ['ist gehabt', 'hat haben', 'ist haben', 'hat gehattet'],
+  },
+  {
+    infinitive: 'helfen',
+    perfect: 'hat geholfen',
+    translation: {
+      ru: 'помогать',
+      uk: 'допомагати',
+      en: 'to help',
+    },
+    wrongTranslations: {
+      ru: ['мешать', 'спрашивать', 'ждать'],
+      uk: ['заважати', 'питати', 'чекати'],
+      en: ['to hinder', 'to ask', 'to wait'],
+    },
+    wrongPerfect: ['ist geholfen', 'hat helfen', 'ist helfen', 'hat gehelft'],
+  },
+  {
+    infinitive: 'kennen',
+    perfect: 'hat gekannt',
+    translation: {
+      ru: 'знать',
+      uk: 'знати',
+      en: 'to know',
+    },
+    wrongTranslations: {
+      ru: ['забывать', 'знакомить', 'представлять'],
+      uk: ['забувати', 'знайомити', 'представляти'],
+      en: ['to forget', 'to introduce', 'to imagine'],
+    },
+    wrongPerfect: ['ist gekannt', 'hat kennen', 'ist kennen', 'hat gekennt'],
+  },
+  {
+    infinitive: 'laufen',
+    perfect: 'ist gelaufen',
+    translation: {
+      ru: 'бежать',
+      uk: 'бігти',
+      en: 'to run',
+    },
+    wrongTranslations: {
+      ru: ['плавать', 'сидеть', 'летать'],
+      uk: ['плавати', 'сидіти', 'літати'],
+      en: ['to swim', 'to sit', 'to fly'],
+    },
+    wrongPerfect: ['ist laufen', 'hat laufen', 'ist gelauft', 'hat gelauft'],
+  },
+  {
+    infinitive: 'liegen',
+    perfect: 'hat gelegen',
+    translation: {
+      ru: 'лежать',
+      uk: 'лежати',
+      en: 'to lie',
+    },
+    wrongTranslations: {
+      ru: ['сидеть', 'стоять', 'бежать'],
+      uk: ['сидіти', 'стояти', 'бігти'],
+      en: ['to sit', 'to stand', 'to run'],
+    },
+    wrongPerfect: ['hat liegen', 'ist liegen', 'hat geliegt', 'ist geliegt'],
+  },
+  {
+    infinitive: 'mögen',
+    perfect: 'hat gemocht',
+    translation: {
+      ru: 'нравиться',
+      uk: 'подобатися',
+      en: 'to like',
+    },
+    wrongTranslations: {
+      ru: ['ненавидеть', 'бояться', 'забывать'],
+      uk: ['ненавидіти', 'боятися', 'забувати'],
+      en: ['to hate', 'to fear', 'to forget'],
+    },
+    wrongPerfect: ['ist gemocht', 'hat mögen', 'ist mögen', 'hat gemögt'],
+  },
+  {
+    infinitive: 'nehmen',
+    perfect: 'hat genommen',
+    translation: {
+      ru: 'брать',
+      uk: 'брати',
+      en: 'to take',
+    },
+    wrongTranslations: {
+      ru: ['давать', 'терять', 'искать'],
+      uk: ['давати', 'губити', 'шукати'],
+      en: ['to give', 'to lose', 'to search'],
+    },
+    wrongPerfect: ['ist genommen', 'hat nehmen', 'ist nehmen', 'hat genimmt'],
+  },
+  {
+    infinitive: 'schreiben',
+    perfect: 'hat geschrieben',
+    translation: {
+      ru: 'писать',
+      uk: 'писати',
+      en: 'to write',
+    },
+    wrongTranslations: {
+      ru: ['читать', 'рисовать', 'слушать'],
+      uk: ['читати', 'малювати', 'слухати'],
+      en: ['to read', 'to draw', 'to listen'],
+    },
+    wrongPerfect: ['ist geschrieben', 'hat schreiben', 'ist schreiben', 'hat geschreibt'],
+  },
+  {
+    infinitive: 'sein',
+    perfect: 'ist gewesen',
+    translation: {
+      ru: 'быть',
+      uk: 'бути',
+      en: 'to be',
+    },
+    wrongTranslations: {
+      ru: ['иметь', 'искать', 'покупать'],
+      uk: ['мати', 'шукати', 'купувати'],
+      en: ['to have', 'to search', 'to buy'],
+    },
+    wrongPerfect: ['hat gewesen', 'ist sein', 'hat sein', 'ist gesein'],
+  },
+  {
+    infinitive: 'sitzen',
+    perfect: 'hat gesessen',
+    translation: {
+      ru: 'сидеть',
+      uk: 'сидіти',
+      en: 'to sit',
+    },
+    wrongTranslations: {
+      ru: ['стоять', 'лежать', 'бежать'],
+      uk: ['стояти', 'лежати', 'бігти'],
+      en: ['to stand', 'to lie down', 'to run'],
+    },
+    wrongPerfect: ['hat sitzen', 'ist sitzen', 'hat gesitzt', 'ist gesitzt'],
+  },
+  {
+    infinitive: 'sprechen',
+    perfect: 'hat gesprochen',
+    translation: {
+      ru: 'говорить',
+      uk: 'говорити',
+      en: 'to speak',
+    },
+    wrongTranslations: {
+      ru: ['слушать', 'писать', 'молчать'],
+      uk: ['слухати', 'писати', 'мовчати'],
+      en: ['to listen', 'to write', 'to stay silent'],
+    },
+    wrongPerfect: ['ist gesprochen', 'hat sprechen', 'ist sprechen', 'hat gesprecht'],
+  },
+  {
+    infinitive: 'stehen',
+    perfect: 'hat gestanden',
+    translation: {
+      ru: 'стоять',
+      uk: 'стояти',
+      en: 'to stand',
+    },
+    wrongTranslations: {
+      ru: ['сидеть', 'лежать', 'бежать'],
+      uk: ['сидіти', 'лежати', 'бігти'],
+      en: ['to sit', 'to lie down', 'to run'],
+    },
+    wrongPerfect: ['hat stehen', 'ist stehen', 'hat gesteht', 'ist gesteht'],
+  },
+  {
+    infinitive: 'tragen',
+    perfect: 'hat getragen',
+    translation: {
+      ru: 'носить',
+      uk: 'носити',
+      en: 'to wear',
+    },
+    wrongTranslations: {
+      ru: ['стирать', 'ремонтировать', 'продавать'],
+      uk: ['прати', 'ремонтувати', 'продавати'],
+      en: ['to wash', 'to repair', 'to sell'],
+    },
+    wrongPerfect: ['ist getragen', 'hat tragen', 'ist tragen', 'hat getragt'],
+  },
+  {
+    infinitive: 'treffen',
+    perfect: 'hat getroffen',
+    translation: {
+      ru: 'встречать',
+      uk: 'зустрічати',
+      en: 'to meet',
+    },
+    wrongTranslations: {
+      ru: ['избегать', 'терять', 'забывать'],
+      uk: ['уникати', 'губити', 'забувати'],
+      en: ['to avoid', 'to lose', 'to forget'],
+    },
+    wrongPerfect: ['ist getroffen', 'hat treffen', 'ist treffen', 'hat getrefft'],
+  },
+  {
+    infinitive: 'verstehen',
+    perfect: 'hat verstanden',
+    translation: {
+      ru: 'понимать',
+      uk: 'розуміти',
+      en: 'to understand',
+    },
+    wrongTranslations: {
+      ru: ['объяснять', 'спрашивать', 'повторять'],
+      uk: ['пояснювати', 'питати', 'повторювати'],
+      en: ['to explain', 'to ask', 'to repeat'],
+    },
+    wrongPerfect: ['ist verstanden', 'hat verstehen', 'ist verstehen', 'hat geverstanden'],
+  },
+  {
+    infinitive: 'wissen',
+    perfect: 'hat gewusst',
+    translation: {
+      ru: 'знать',
+      uk: 'знати',
+      en: 'to know',
+    },
+    wrongTranslations: {
+      ru: ['забывать', 'предполагать', 'спрашивать'],
+      uk: ['забувати', 'припускати', 'питати'],
+      en: ['to forget', 'to assume', 'to ask'],
+    },
+    wrongPerfect: ['ist gewusst', 'hat wissen', 'ist wissen', 'hat gewisst'],
+  },
+  {
+    infinitive: 'abbiegen',
+    perfect: 'ist abgebogen',
+    translation: {
+      ru: 'поворачивать',
+      uk: 'повертати',
+      en: 'to turn',
+    },
+    wrongTranslations: {
+      ru: ['бежать', 'идти', 'стоять'],
+      uk: ['бігти', 'йти', 'стояти'],
+      en: ['to run', 'to go', 'to stand'],
+    },
+    wrongPerfect: ['ist abbiegt', 'hat abbiegen', 'ist abbiegen', 'hat abgebogen'],
+  },
+  {
+    infinitive: 'abfahren',
+    perfect: 'ist abgefahren',
+    translation: {
+      ru: 'отправляться (на машине)',
+      uk: 'вирушати (на машині)',
+      en: 'to depart (by car)',
+    },
+    wrongTranslations: {
+      ru: ['приезжать', 'останавливаться', 'пересаживаться'],
+      uk: ['приїжджати', 'зупинятися', 'пересідати'],
+      en: ['to arrive', 'to stop', 'to change trains'],
+    },
+    wrongPerfect: ['ist abfahren', 'hat abfahren', 'ist abgefahrt', 'hat abgefahrt'],
+  },
+  {
+    infinitive: 'abgeben',
+    perfect: 'hat abgegeben',
+    translation: {
+      ru: 'сдавать',
+      uk: 'здавати',
+      en: 'to hand in',
+    },
+    wrongTranslations: {
+      ru: ['получать', 'сохранять', 'искать'],
+      uk: ['отримувати', 'зберігати', 'шукати'],
+      en: ['to receive', 'to keep', 'to search'],
+    },
+    wrongPerfect: ['ist abgegeben', 'hat abgeben', 'ist abgeben', 'hat abgegebt'],
+  },
+  {
+    infinitive: 'abnehmen',
+    perfect: 'hat abgenommen',
+    translation: {
+      ru: 'снимать',
+      uk: 'знімати',
+      en: 'to take off',
+    },
+    wrongTranslations: {
+      ru: ['прикреплять', 'хранить', 'ломать'],
+      uk: ['прикріплювати', 'зберігати', 'ламати'],
+      en: ['to attach', 'to keep', 'to break'],
+    },
+    wrongPerfect: ['ist abgenommen', 'hat abnehmen', 'ist abnehmen', 'hat abgenimmt'],
+  },
+  {
+    infinitive: 'anerkennen',
+    perfect: 'hat anerkannt',
+    translation: {
+      ru: 'признавать',
+      uk: 'визнавати',
+      en: 'to acknowledge',
+    },
+    wrongTranslations: {
+      ru: ['отрицать', 'скрывать', 'объяснять'],
+      uk: ['заперечувати', 'приховувати', 'пояснювати'],
+      en: ['to deny', 'to hide', 'to explain'],
+    },
+    wrongPerfect: ['ist anerkannt', 'hat anerkennen', 'ist anerkennen', 'hat anergekannt'],
+  },
+  {
+    infinitive: 'anhalten',
+    perfect: 'hat angehalten',
+    translation: {
+      ru: 'останавливать',
+      uk: 'зупиняти',
+      en: 'to stop',
+    },
+    wrongTranslations: {
+      ru: ['ускорять', 'парковать', 'ремонтировать'],
+      uk: ['прискорювати', 'паркувати', 'ремонтувати'],
+      en: ['to speed up', 'to park', 'to repair'],
+    },
+    wrongPerfect: ['hat anhalten', 'ist anhalten', 'hat angehaltet', 'hat geanhalten'],
+  },
+  {
+    infinitive: 'ankommen',
+    perfect: 'ist angekommen',
+    translation: {
+      ru: 'приезжать',
+      uk: 'приїжджати',
+      en: 'to arrive',
+    },
+    wrongTranslations: {
+      ru: ['уезжать', 'ждать', 'теряться'],
+      uk: ['від’їжджати', 'чекати', 'губитися'],
+      en: ['to depart', 'to wait', 'to get lost'],
+    },
+    wrongPerfect: ['hat angekommen', 'ist ankommen', 'hat ankommen', 'ist angekommt'],
+  },
+  {
+    infinitive: 'anrufen',
+    perfect: 'hat angerufen',
+    translation: {
+      ru: 'звонить',
+      uk: 'телефонувати',
+      en: 'to call',
+    },
+    wrongTranslations: {
+      ru: ['писать', 'слушать', 'молчать'],
+      uk: ['писати', 'слухати', 'мовчати'],
+      en: ['to write', 'to listen', 'to stay silent'],
+    },
+    wrongPerfect: ['ist angerufen', 'hat anrufen', 'ist anrufen', 'hat angeruft'],
+  },
+  {
+    infinitive: 'anziehen',
+    perfect: 'hat angezogen',
+    translation: {
+      ru: 'надевать',
+      uk: 'надягати',
+      en: 'to put on',
+    },
+    wrongTranslations: {
+      ru: ['снимать одежду', 'стирать одежду', 'покупать одежду'],
+      uk: ['знімати одяг', 'прати одяг', 'купувати одяг'],
+      en: ['to take off clothes', 'to wash clothes', 'to buy clothes'],
+    },
+    wrongPerfect: ['ist angezogen', 'hat anziehen', 'ist anziehen', 'hat angezieht'],
+  },
+  {
+    infinitive: 'ausfallen',
+    perfect: 'ist ausgefallen',
+    translation: {
+      ru: 'выпадать',
+      uk: 'випадати',
+      en: 'to fall out',
+    },
+    wrongTranslations: {
+      ru: ['вырастать', 'заполнять', 'закрывать'],
+      uk: ['виростати', 'заповнювати', 'закривати'],
+      en: ['to grow', 'to fill in', 'to close'],
+    },
+    wrongPerfect: ['hat ausgefallen', 'ist ausfallen', 'hat ausfallen', 'ist ausgefallt'],
+  },
+  {
+    infinitive: 'ausgehen',
+    perfect: 'ist ausgegangen',
+    translation: {
+      ru: 'выходить',
+      uk: 'виходити',
+      en: 'to go out',
+    },
+    wrongTranslations: {
+      ru: ['входить', 'оставаться дома', 'возвращаться'],
+      uk: ['заходити', 'залишатися вдома', 'повертатися'],
+      en: ['to come in', 'to stay home', 'to return'],
+    },
+    wrongPerfect: ['hat ausgegangen', 'ist ausgehen', 'hat ausgehen', 'ist ausgegeht'],
+  },
+  {
+    infinitive: 'aussehen',
+    perfect: 'hat ausgesehen',
+    translation: {
+      ru: 'выглядеть',
+      uk: 'виглядати',
+      en: 'to look',
+    },
+    wrongTranslations: {
+      ru: ['пахнуть', 'звучать', 'чувствовать'],
+      uk: ['пахнути', 'звучати', 'відчувати'],
+      en: ['to smell', 'to sound', 'to feel'],
+    },
+    wrongPerfect: ['ist ausgesehen', 'hat aussehen', 'ist aussehen', 'hat ausgeseht'],
+  },
+  {
+    infinitive: 'bekommen',
+    perfect: 'hat bekommen',
+    translation: {
+      ru: 'получать',
+      uk: 'отримувати',
+      en: 'to receive',
+    },
+    wrongTranslations: {
+      ru: ['отдавать', 'продавать', 'терять'],
+      uk: ['віддавати', 'продавати', 'губити'],
+      en: ['to give away', 'to sell', 'to lose'],
+    },
+    wrongPerfect: ['ist bekommen', 'hat bekamen', 'ist bekamen', 'hat gebekommen'],
+  },
+  {
+    infinitive: 'beraten',
+    perfect: 'hat beraten',
+    translation: {
+      ru: 'советовать',
+      uk: 'радити',
+      en: 'to advise',
+    },
+    wrongTranslations: {
+      ru: ['спрашивать', 'отвечать', 'обещать'],
+      uk: ['питати', 'відповідати', 'обіцяти'],
+      en: ['to ask', 'to answer', 'to promise'],
+    },
+    wrongPerfect: ['ist beraten', 'hat gebraten', 'hat beratet', 'hat geberaten'],
+  },
+  {
+    infinitive: 'einladen',
+    perfect: 'hat eingeladen',
+    translation: {
+      ru: 'приглашать',
+      uk: 'запрошувати',
+      en: 'to invite',
+    },
+    wrongTranslations: {
+      ru: ['отказывать', 'искать', 'спрашивать'],
+      uk: ['відмовляти', 'шукати', 'питати'],
+      en: ['to refuse', 'to search', 'to ask'],
+    },
+    wrongPerfect: ['ist eingeladen', 'hat einladen', 'ist einladen', 'hat eingeladet'],
+  },
+  {
+    infinitive: 'einschlafen',
+    perfect: 'ist eingeschlafen',
+    translation: {
+      ru: 'засыпать',
+      uk: 'засинати',
+      en: 'to fall asleep',
+    },
+    wrongTranslations: {
+      ru: ['просыпаться', 'вставать', 'работать'],
+      uk: ['прокидатися', 'вставати', 'працювати'],
+      en: ['to wake up', 'to get up', 'to work'],
+    },
+    wrongPerfect: ['hat eingeschlafen', 'ist einschlafen', 'hat einschlafen', 'ist einschlaft'],
+  },
+  {
+    infinitive: 'eintragen',
+    perfect: 'hat eingetragen',
+    translation: {
+      ru: 'вносить',
+      uk: 'вносити',
+      en: 'to enter',
+    },
+    wrongTranslations: {
+      ru: ['стирать', 'рисовать', 'читать'],
+      uk: ['стирати', 'малювати', 'читати'],
+      en: ['to erase', 'to draw', 'to read'],
+    },
+    wrongPerfect: ['ist eingetragen', 'hat eintragen', 'ist eintragen', 'hat eingetragt'],
+  },
+  {
     infinitive: 'gefallen',
     perfect: 'hat gefallen',
     translation: {
@@ -433,21 +763,6 @@ export const verbsA1 = [
       en: ['to annoy', 'to surprise', 'to frighten'],
     },
     wrongPerfect: ['ist gefallen', 'hat gefallt', 'ist gefallt', 'hat gefalltet'],
-  },
-  {
-    infinitive: 'gehen',
-    perfect: 'ist gegangen',
-    translation: {
-      ru: 'идти',
-      uk: 'йти',
-      en: 'to go',
-    },
-    wrongTranslations: {
-      ru: ['сидеть', 'рисовать', 'читать'],
-      uk: ['сидіти', 'малювати', 'читати'],
-      en: ['to sit', 'to draw', 'to read'],
-    },
-    wrongPerfect: ['hat gegangen', 'ist gehen', 'hat gehen', 'ist geht'],
   },
   {
     infinitive: 'gießen',
@@ -465,21 +780,6 @@ export const verbsA1 = [
     wrongPerfect: ['ist gegossen', 'hat gießen', 'ist gießen', 'hat gegießt'],
   },
   {
-    infinitive: 'haben',
-    perfect: 'hat gehabt',
-    translation: {
-      ru: 'иметь',
-      uk: 'мати',
-      en: 'to have',
-    },
-    wrongTranslations: {
-      ru: ['терять', 'искать', 'покупать'],
-      uk: ['губити', 'шукати', 'купувати'],
-      en: ['to lose', 'to search', 'to buy'],
-    },
-    wrongPerfect: ['ist gehabt', 'hat haben', 'ist haben', 'hat gehattet'],
-  },
-  {
     infinitive: 'heißen',
     perfect: 'hat geheißen',
     translation: {
@@ -493,21 +793,6 @@ export const verbsA1 = [
       en: ['to ask', 'to answer', 'to explain'],
     },
     wrongPerfect: ['ist geheißen', 'hat heißen', 'ist heißen', 'hat geheißt'],
-  },
-  {
-    infinitive: 'helfen',
-    perfect: 'hat geholfen',
-    translation: {
-      ru: 'помогать',
-      uk: 'допомагати',
-      en: 'to help',
-    },
-    wrongTranslations: {
-      ru: ['мешать', 'спрашивать', 'ждать'],
-      uk: ['заважати', 'питати', 'чекати'],
-      en: ['to hinder', 'to ask', 'to wait'],
-    },
-    wrongPerfect: ['ist geholfen', 'hat helfen', 'ist helfen', 'hat gehelft'],
   },
   {
     infinitive: 'herunterladen',
@@ -530,51 +815,6 @@ export const verbsA1 = [
     ],
   },
   {
-    infinitive: 'kennen',
-    perfect: 'hat gekannt',
-    translation: {
-      ru: 'знать',
-      uk: 'знати',
-      en: 'to know',
-    },
-    wrongTranslations: {
-      ru: ['забывать', 'знакомить', 'представлять'],
-      uk: ['забувати', 'знайомити', 'представляти'],
-      en: ['to forget', 'to introduce', 'to imagine'],
-    },
-    wrongPerfect: ['ist gekannt', 'hat kennen', 'ist kennen', 'hat gekennt'],
-  },
-  {
-    infinitive: 'kommen',
-    perfect: 'ist gekommen',
-    translation: {
-      ru: 'приходить',
-      uk: 'приходити',
-      en: 'to come',
-    },
-    wrongTranslations: {
-      ru: ['уходить', 'ждать', 'останавливаться'],
-      uk: ['йти геть', 'чекати', 'зупинятися'],
-      en: ['to leave', 'to wait', 'to stop'],
-    },
-    wrongPerfect: ['hat gekommen', 'ist kommen', 'hat kommen', 'ist gekommt'],
-  },
-  {
-    infinitive: 'laufen',
-    perfect: 'ist gelaufen',
-    translation: {
-      ru: 'бежать',
-      uk: 'бігти',
-      en: 'to run',
-    },
-    wrongTranslations: {
-      ru: ['плавать', 'сидеть', 'летать'],
-      uk: ['плавати', 'сидіти', 'літати'],
-      en: ['to swim', 'to sit', 'to fly'],
-    },
-    wrongPerfect: ['ist laufen', 'hat laufen', 'ist gelauft', 'hat gelauft'],
-  },
-  {
     infinitive: 'leidtun',
     perfect: 'hat leidgetan',
     translation: {
@@ -588,36 +828,6 @@ export const verbsA1 = [
       en: ['to thank', 'to congratulate', 'to promise'],
     },
     wrongPerfect: ['ist leidgetan', 'hat leidtun', 'ist leidtun', 'hat leidgetut'],
-  },
-  {
-    infinitive: 'lesen',
-    perfect: 'hat gelesen',
-    translation: {
-      ru: 'читать',
-      uk: 'читати',
-      en: 'to read',
-    },
-    wrongTranslations: {
-      ru: ['писать', 'слушать', 'рисовать'],
-      uk: ['писати', 'слухати', 'малювати'],
-      en: ['to write', 'to listen', 'to draw'],
-    },
-    wrongPerfect: ['ist gelesen', 'hat lesen', 'ist lesen', 'hat gelest'],
-  },
-  {
-    infinitive: 'liegen',
-    perfect: 'hat gelegen',
-    translation: {
-      ru: 'лежать',
-      uk: 'лежати',
-      en: 'to lie',
-    },
-    wrongTranslations: {
-      ru: ['сидеть', 'стоять', 'бежать'],
-      uk: ['сидіти', 'стояти', 'бігти'],
-      en: ['to sit', 'to stand', 'to run'],
-    },
-    wrongPerfect: ['hat liegen', 'ist liegen', 'hat geliegt', 'ist geliegt'],
   },
   {
     infinitive: 'losfahren',
@@ -695,21 +905,6 @@ export const verbsA1 = [
     wrongPerfect: ['ist mitgenommen', 'hat mitnehmen', 'ist mitnehmen', 'hat mitgenimmt'],
   },
   {
-    infinitive: 'mögen',
-    perfect: 'hat gemocht',
-    translation: {
-      ru: 'нравиться',
-      uk: 'подобатися',
-      en: 'to like',
-    },
-    wrongTranslations: {
-      ru: ['ненавидеть', 'бояться', 'забывать'],
-      uk: ['ненавидіти', 'боятися', 'забувати'],
-      en: ['to hate', 'to fear', 'to forget'],
-    },
-    wrongPerfect: ['ist gemocht', 'hat mögen', 'ist mögen', 'hat gemögt'],
-  },
-  {
     infinitive: 'nachsehen',
     perfect: 'hat nachgesehen',
     translation: {
@@ -723,21 +918,6 @@ export const verbsA1 = [
       en: ['to delete', 'to change', 'to sell'],
     },
     wrongPerfect: ['ist nachgesehen', 'hat nachsehen', 'ist nachsehen', 'hat nachgeseht'],
-  },
-  {
-    infinitive: 'nehmen',
-    perfect: 'hat genommen',
-    translation: {
-      ru: 'брать',
-      uk: 'брати',
-      en: 'to take',
-    },
-    wrongTranslations: {
-      ru: ['давать', 'терять', 'искать'],
-      uk: ['давати', 'губити', 'шукати'],
-      en: ['to give', 'to lose', 'to search'],
-    },
-    wrongPerfect: ['ist genommen', 'hat nehmen', 'ist nehmen', 'hat genimmt'],
   },
   {
     infinitive: 'nennen',
@@ -800,36 +980,6 @@ export const verbsA1 = [
     wrongPerfect: ['ist geschienen', 'hat scheinen', 'ist scheinen', 'hat gescheint'],
   },
   {
-    infinitive: 'schlafen',
-    perfect: 'hat geschlafen',
-    translation: {
-      ru: 'спать',
-      uk: 'спати',
-      en: 'to sleep',
-    },
-    wrongTranslations: {
-      ru: ['работать', 'гулять', 'готовить'],
-      uk: ['працювати', 'гуляти', 'готувати'],
-      en: ['to work', 'to walk', 'to cook'],
-    },
-    wrongPerfect: ['ist geschlafen', 'hat schlafen', 'ist schlafen', 'hat geschlaft'],
-  },
-  {
-    infinitive: 'schreiben',
-    perfect: 'hat geschrieben',
-    translation: {
-      ru: 'писать',
-      uk: 'писати',
-      en: 'to write',
-    },
-    wrongTranslations: {
-      ru: ['читать', 'рисовать', 'слушать'],
-      uk: ['читати', 'малювати', 'слухати'],
-      en: ['to read', 'to draw', 'to listen'],
-    },
-    wrongPerfect: ['ist geschrieben', 'hat schreiben', 'ist schreiben', 'hat geschreibt'],
-  },
-  {
     infinitive: 'schwimmen',
     perfect: 'ist geschwommen',
     translation: {
@@ -843,66 +993,6 @@ export const verbsA1 = [
       en: ['to run', 'to cycle', 'to fly'],
     },
     wrongPerfect: ['hat schwimmen', 'ist schwimmen', 'hat geschwimmt', 'ist geschwimmt'],
-  },
-  {
-    infinitive: 'sehen',
-    perfect: 'hat gesehen',
-    translation: {
-      ru: 'видеть',
-      uk: 'бачити',
-      en: 'to see',
-    },
-    wrongTranslations: {
-      ru: ['слышать', 'чувствовать запах', 'пробовать на вкус'],
-      uk: ['чути', 'відчувати запах', 'куштувати'],
-      en: ['to hear', 'to smell', 'to taste'],
-    },
-    wrongPerfect: ['ist gesehen', 'hat sehen', 'ist sehen', 'hat geseht'],
-  },
-  {
-    infinitive: 'sein',
-    perfect: 'ist gewesen',
-    translation: {
-      ru: 'быть',
-      uk: 'бути',
-      en: 'to be',
-    },
-    wrongTranslations: {
-      ru: ['иметь', 'искать', 'покупать'],
-      uk: ['мати', 'шукати', 'купувати'],
-      en: ['to have', 'to search', 'to buy'],
-    },
-    wrongPerfect: ['hat gewesen', 'ist sein', 'hat sein', 'ist gesein'],
-  },
-  {
-    infinitive: 'sitzen',
-    perfect: 'hat gesessen',
-    translation: {
-      ru: 'сидеть',
-      uk: 'сидіти',
-      en: 'to sit',
-    },
-    wrongTranslations: {
-      ru: ['стоять', 'лежать', 'бежать'],
-      uk: ['стояти', 'лежати', 'бігти'],
-      en: ['to stand', 'to lie down', 'to run'],
-    },
-    wrongPerfect: ['hat sitzen', 'ist sitzen', 'hat gesitzt', 'ist gesitzt'],
-  },
-  {
-    infinitive: 'sprechen',
-    perfect: 'hat gesprochen',
-    translation: {
-      ru: 'говорить',
-      uk: 'говорити',
-      en: 'to speak',
-    },
-    wrongTranslations: {
-      ru: ['слушать', 'писать', 'молчать'],
-      uk: ['слухати', 'писати', 'мовчати'],
-      en: ['to listen', 'to write', 'to stay silent'],
-    },
-    wrongPerfect: ['ist gesprochen', 'hat sprechen', 'ist sprechen', 'hat gesprecht'],
   },
   {
     infinitive: 'stattfinden',
@@ -920,21 +1010,6 @@ export const verbsA1 = [
     wrongPerfect: ['ist stattgefunden', 'hat stattfinden', 'ist stattfinden', 'hat stattgefindet'],
   },
   {
-    infinitive: 'stehen',
-    perfect: 'hat gestanden',
-    translation: {
-      ru: 'стоять',
-      uk: 'стояти',
-      en: 'to stand',
-    },
-    wrongTranslations: {
-      ru: ['сидеть', 'лежать', 'бежать'],
-      uk: ['сидіти', 'лежати', 'бігти'],
-      en: ['to sit', 'to lie down', 'to run'],
-    },
-    wrongPerfect: ['hat stehen', 'ist stehen', 'hat gesteht', 'ist gesteht'],
-  },
-  {
     infinitive: 'streiten',
     perfect: 'hat gestritten',
     translation: {
@@ -948,66 +1023,6 @@ export const verbsA1 = [
       en: ['to reconcile', 'to agree', 'to thank'],
     },
     wrongPerfect: ['ist gestritten', 'hat streiten', 'ist streiten', 'hat gestreitet'],
-  },
-  {
-    infinitive: 'tragen',
-    perfect: 'hat getragen',
-    translation: {
-      ru: 'носить',
-      uk: 'носити',
-      en: 'to wear',
-    },
-    wrongTranslations: {
-      ru: ['стирать', 'ремонтировать', 'продавать'],
-      uk: ['прати', 'ремонтувати', 'продавати'],
-      en: ['to wash', 'to repair', 'to sell'],
-    },
-    wrongPerfect: ['ist getragen', 'hat tragen', 'ist tragen', 'hat getragt'],
-  },
-  {
-    infinitive: 'treffen',
-    perfect: 'hat getroffen',
-    translation: {
-      ru: 'встречать',
-      uk: 'зустрічати',
-      en: 'to meet',
-    },
-    wrongTranslations: {
-      ru: ['избегать', 'терять', 'забывать'],
-      uk: ['уникати', 'губити', 'забувати'],
-      en: ['to avoid', 'to lose', 'to forget'],
-    },
-    wrongPerfect: ['ist getroffen', 'hat treffen', 'ist treffen', 'hat getrefft'],
-  },
-  {
-    infinitive: 'trinken',
-    perfect: 'hat getrunken',
-    translation: {
-      ru: 'пить',
-      uk: 'пити',
-      en: 'to drink',
-    },
-    wrongTranslations: {
-      ru: ['есть', 'готовить', 'покупать'],
-      uk: ['їсти', 'готувати', 'купувати'],
-      en: ['to eat', 'to cook', 'to buy'],
-    },
-    wrongPerfect: ['ist getrunken', 'hat trinken', 'ist trinken', 'hat getrinkt'],
-  },
-  {
-    infinitive: 'überweisen',
-    perfect: 'hat überwiesen',
-    translation: {
-      ru: 'переводить (деньги)',
-      uk: 'переказувати (гроші)',
-      en: 'to transfer (money)',
-    },
-    wrongTranslations: {
-      ru: ['снимать наличные', 'терять деньги', 'считать деньги'],
-      uk: ['знімати готівку', 'губити гроші', 'рахувати гроші'],
-      en: ['to withdraw cash', 'to lose money', 'to count money'],
-    },
-    wrongPerfect: ['ist überwiesen', 'hat überweisen', 'ist überweisen', 'hat geüberwiesen'],
   },
   {
     infinitive: 'umsteigen',
@@ -1075,21 +1090,6 @@ export const verbsA1 = [
     wrongPerfect: ['ist vergessen', 'hat vergesst', 'ist vergesst', 'hat gevergessen'],
   },
   {
-    infinitive: 'verstehen',
-    perfect: 'hat verstanden',
-    translation: {
-      ru: 'понимать',
-      uk: 'розуміти',
-      en: 'to understand',
-    },
-    wrongTranslations: {
-      ru: ['объяснять', 'спрашивать', 'повторять'],
-      uk: ['пояснювати', 'питати', 'повторювати'],
-      en: ['to explain', 'to ask', 'to repeat'],
-    },
-    wrongPerfect: ['ist verstanden', 'hat verstehen', 'ist verstehen', 'hat geverstanden'],
-  },
-  {
     infinitive: 'wegfahren',
     perfect: 'ist weggefahren',
     translation: {
@@ -1120,21 +1120,6 @@ export const verbsA1 = [
     wrongPerfect: ['ist wehgetan', 'hat wehtun', 'ist wehtun', 'hat wehgetut'],
   },
   {
-    infinitive: 'wissen',
-    perfect: 'hat gewusst',
-    translation: {
-      ru: 'знать',
-      uk: 'знати',
-      en: 'to know',
-    },
-    wrongTranslations: {
-      ru: ['забывать', 'предполагать', 'спрашивать'],
-      uk: ['забувати', 'припускати', 'питати'],
-      en: ['to forget', 'to assume', 'to ask'],
-    },
-    wrongPerfect: ['ist gewusst', 'hat wissen', 'ist wissen', 'hat gewisst'],
-  },
-  {
     infinitive: 'zurückkommen',
     perfect: 'ist zurückgekommen',
     translation: {
@@ -1154,4 +1139,19 @@ export const verbsA1 = [
       'ist zurückgekommt',
     ],
   },
-]
+  {
+    infinitive: 'überweisen',
+    perfect: 'hat überwiesen',
+    translation: {
+      ru: 'переводить (деньги)',
+      uk: 'переказувати (гроші)',
+      en: 'to transfer (money)',
+    },
+    wrongTranslations: {
+      ru: ['снимать наличные', 'терять деньги', 'считать деньги'],
+      uk: ['знімати готівку', 'губити гроші', 'рахувати гроші'],
+      en: ['to withdraw cash', 'to lose money', 'to count money'],
+    },
+    wrongPerfect: ['ist überwiesen', 'hat überweisen', 'ist überweisen', 'hat geüberwiesen'],
+  },
+];
