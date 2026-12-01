@@ -1,54 +1,33 @@
 # VerbTrainer
 
-This template should help get you started developing with Vue 3 in Vite.
+An interactive web application for learning German irregular verbs (unregelmäßige Verben) through spaced repetition and comprehensive exercises. VerbTrainer helps German language learners master verb conjugations with engaging, interactive lessons tailored for A1 level students.
 
-## Recommended IDE Setup
+## Stack
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Vue 3** - Progressive JavaScript framework
+- **TypeScript** - Type-safe development
+- **Vite** - Next generation build tool
+- **Pinia** - State management
+- **Element Plus** - UI component library
+- **Vue Router** - Client-side routing
+- **Vue i18n** - Internationalization
 
-## Recommended Browser Setup
+## Live Demo
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+[VerbTrainer on GitHub Pages](https://leonidshv.github.io/VerbTrainer/)
 
-## Type Support for `.vue` Imports in TS
+## Requirements
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+- Node.js: `v24.21.0`
 
-## Customize configuration
+## Getting Started
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
+### Install dependencies
 ```sh
 npm install
 ```
 
-### Compile and Hot-Reload for Development
-
+### Run development server
 ```sh
 npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
 ```
