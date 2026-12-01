@@ -35,7 +35,7 @@ const handleNext = () => {
       <div v-else class="success-message">
         <div class="success-icon">✨</div>
         <h2>Поздравляем!</h2>
-        <p>Вы успешно ответили на все {{ lessonVerbs.length }} вопросов урока {{ lessonNumber }}!</p>
+        <p>Вы ответили на {{ lessonVerbs.length }} вопросов урока {{ lessonNumber }}!</p>
         <VButton type="primary" @click="currentQuestionIndex = 0"> Начать заново </VButton>
       </div>
     </section>
@@ -47,7 +47,6 @@ const handleNext = () => {
   display: flex;
   flex-direction: column;
   gap: 32px;
-  padding: 20px;
 }
 
 .choose-answer-section {

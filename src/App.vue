@@ -4,7 +4,11 @@
       <VNavigation :items="menuItems" />
     </aside>
     <main class="app-content">
-      <RouterView />
+      <header class="content-header"></header>
+      <div class="content-body">
+        <RouterView />
+      </div>
+      <footer class="content-footer"></footer>
     </main>
   </div>
 </template>
@@ -48,12 +52,35 @@ const menuItems: MenuItem[] = [
 }
 
 .app-sidebar {
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 .app-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+}
+
+.content-header {
+  min-height: 60px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+}
+
+.content-body {
   flex: 1;
   overflow-y: auto;
   padding: 20px;
+}
+
+.content-footer {
+  min-height: 60px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
 }
 </style>

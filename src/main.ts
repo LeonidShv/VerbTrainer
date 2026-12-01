@@ -3,6 +3,7 @@ import { createPinia } from 'pinia'
 
 import App from './App.vue'
 import router from './shared/router'
+import '@/assets/styles/index.css'
 
 const app = createApp(App)
 
