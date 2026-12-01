@@ -454,6 +454,128 @@ const handleRestart = () => {
     }
 }
 
+/* Mobile Optimization */
+@media (max-width: 768px) {
+    .choose-answer-card {
+        max-width: 100%;
+        margin: 12px;
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .card-header {
+        padding-bottom: 12px;
+        gap: 8px;
+    }
+
+    .header-content {
+        gap: 8px;
+    }
+
+    .question-text {
+        font-size: 16px;
+        min-height: auto;
+        font-weight: 600;
+    }
+
+    .answer-result-status {
+        font-size: 13px;
+        padding: 4px 8px;
+    }
+
+    .progress-indicator {
+        font-size: 12px;
+        padding: 3px 8px;
+    }
+
+    .card-content {
+        gap: 8px;
+    }
+
+    .answers-list {
+        gap: 8px;
+    }
+
+    .answer-btn {
+        padding: 10px 12px;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+
+    .card-footer {
+        padding-top: 12px;
+        gap: 12px;
+    }
+
+    .success-message {
+        padding: 24px 16px;
+        gap: 12px;
+    }
+
+    .success-icon {
+        font-size: 36px;
+    }
+
+    .success-message h2 {
+        font-size: 20px;
+    }
+
+    .success-message p {
+        font-size: 14px;
+    }
+
+    .score {
+        font-size: 16px;
+        margin: 12px 0;
+        padding: 12px;
+        flex-direction: column;
+    }
+
+    .score-value {
+        font-size: 24px;
+    }
+
+    .score-percentage {
+        font-size: 14px;
+    }
+
+    .wrong-answers {
+        margin-top: 16px;
+        padding: 12px;
+        max-height: 300px;
+    }
+
+    .wrong-answers h3 {
+        margin: 0 0 12px 0;
+        font-size: 14px;
+    }
+
+    .wrong-item {
+        padding: 8px;
+        margin-bottom: 8px;
+    }
+
+    .question {
+        margin: 0 0 6px 0;
+        font-size: 12px;
+    }
+
+    .answer-row {
+        gap: 8px;
+    }
+
+    .user-answer,
+    .correct-answer {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+
+    :deep(.el-button--large) {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}
+
 :deep(.el-button--primary) {
     background-color: #409eff;
     border-color: #409eff;

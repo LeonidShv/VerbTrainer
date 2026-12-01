@@ -148,4 +148,30 @@ const menuItems = computed<MenuItem[]>(() => [
   color: #66b1ff;
   text-decoration: underline;
 }
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+  .content-header {
+    min-height: 50px;
+    padding: 0 12px;
+  }
+
+  .language-select {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .content-body {
+    padding: 12px;
+  }
+
+  .content-footer {
+    min-height: 50px;
+    padding: 0 12px;
+  }
+
+  .footer-text {
+    font-size: 11px;
+  }
+}
 </style>

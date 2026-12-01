@@ -103,4 +103,10 @@ const handlePerfectRestart = () => {
   max-width: 1200px;
   margin: 0 auto;
 }
+
+@media (max-width: 768px) {
+  .vocabulary-feature {
+    gap: 16px;
+  }
+}
 </style>

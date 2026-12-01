@@ -193,4 +193,24 @@ const handleMenuItemClick = (link: string | undefined) => {
 .menu-link:hover {
   color: inherit;
 }
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+  .toggle-icon {
+    font-size: 16px;
+  }
+
+  .toggle-menu-item {
+    height: 36px !important;
+  }
+
+  :deep(.el-menu-item-group__title) {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+
+  :deep(.el-menu--vertical) {
+    font-size: 13px !important;
+  }
+}
 </style>

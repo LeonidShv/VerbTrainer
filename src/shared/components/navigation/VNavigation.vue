@@ -92,4 +92,21 @@ const handleToggle = () => {
   font-size: 24px;
   padding-left: 16px;
 }
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+  .navigation-header {
+    height: 50px;
+    padding: 0 8px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .logo-сollapse {
+    font-size: 20px;
+    /* padding-left: 12px; */
+  }
+}
 </style>
