@@ -5,14 +5,15 @@
         {{ isCollapse ? 'D' : 'LernDeutsch' }}
       </div>
     </div>
-    <VMenu :items="items" :collapse="isCollapse" default-active="2" @open="handleOpen" @close="handleClose"
-      @select="handleSelect" @toggle="handleToggle" />
+    <VMenu :items="items" :collapse="isCollapse" :default-active="activeMenuIndex" @open="handleOpen"
+      @close="handleClose" @select="handleSelect" @toggle="handleToggle" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import type { PropType } from 'vue'
+import { useRoute } from 'vue-router'
 
 import 'element-plus/es/components/icon/style/css'
 import VMenu from '@/shared/components/navigation/VMenu.vue'
@@ -26,6 +27,7 @@ defineProps({
   },
 })
 
+const route = useRoute()
 const { isMobile } = useIsMobile()
 const userPreference = ref<boolean | null>(null)
 
@@ -34,6 +36,13 @@ const isCollapse = computed(() => {
     return userPreference.value
   }
   return isMobile.value
+})
+
+const activeMenuIndex = computed(() => {
+  if (route.params.lesson) {
+    return `1-${route.params.lesson}`
+  }
+  return '1-1'
 })
 
 const handleOpen = (key: string, keyPath: string[]) => {
