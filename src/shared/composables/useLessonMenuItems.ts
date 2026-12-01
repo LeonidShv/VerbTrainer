@@ -19,6 +19,7 @@ export function useLessonMenuItems<T>(vocabularyList: T[]) {
         index: `1-${lessonNum}`,
         label: `${t('common.lesson')} ${lessonNum} (${startIndex + 1} - ${endIndex})`,
         link: `/unregel-verben-a1/${lessonNum}`,
+        lessonNum,
       })
     }
 

@@ -510,21 +510,6 @@ export const verbsA1 = [
     wrongPerfect: ['ist abbiegt', 'hat abbiegen', 'ist abbiegen', 'hat abgebogen'],
   },
   {
-    infinitive: 'abfahren',
-    perfect: 'ist abgefahren',
-    translation: {
-      ru: 'отправляться (на машине)',
-      uk: 'вирушати (на машині)',
-      en: 'to depart (by car)',
-    },
-    wrongTranslations: {
-      ru: ['приезжать', 'останавливаться', 'пересаживаться'],
-      uk: ['приїжджати', 'зупинятися', 'пересідати'],
-      en: ['to arrive', 'to stop', 'to change trains'],
-    },
-    wrongPerfect: ['ist abfahren', 'hat abfahren', 'ist abgefahrt', 'hat abgefahrt'],
-  },
-  {
     infinitive: 'abgeben',
     perfect: 'hat abgegeben',
     translation: {
@@ -538,21 +523,6 @@ export const verbsA1 = [
       en: ['to receive', 'to keep', 'to search'],
     },
     wrongPerfect: ['ist abgegeben', 'hat abgeben', 'ist abgeben', 'hat abgegebt'],
-  },
-  {
-    infinitive: 'abnehmen',
-    perfect: 'hat abgenommen',
-    translation: {
-      ru: 'снимать',
-      uk: 'знімати',
-      en: 'to take off',
-    },
-    wrongTranslations: {
-      ru: ['прикреплять', 'хранить', 'ломать'],
-      uk: ['прикріплювати', 'зберігати', 'ламати'],
-      en: ['to attach', 'to keep', 'to break'],
-    },
-    wrongPerfect: ['ist abgenommen', 'hat abnehmen', 'ist abnehmen', 'hat abgenimmt'],
   },
   {
     infinitive: 'anerkennen',
@@ -583,21 +553,6 @@ export const verbsA1 = [
       en: ['to speed up', 'to park', 'to repair'],
     },
     wrongPerfect: ['hat anhalten', 'ist anhalten', 'hat angehaltet', 'hat geanhalten'],
-  },
-  {
-    infinitive: 'ankommen',
-    perfect: 'ist angekommen',
-    translation: {
-      ru: 'приезжать',
-      uk: 'приїжджати',
-      en: 'to arrive',
-    },
-    wrongTranslations: {
-      ru: ['уезжать', 'ждать', 'теряться'],
-      uk: ['від’їжджати', 'чекати', 'губитися'],
-      en: ['to depart', 'to wait', 'to get lost'],
-    },
-    wrongPerfect: ['hat angekommen', 'ist ankommen', 'hat ankommen', 'ist angekommt'],
   },
   {
     infinitive: 'anrufen',
@@ -963,6 +918,51 @@ export const verbsA1 = [
       en: ['to hear', 'to see', 'to taste'],
     },
     wrongPerfect: ['ist gerochen', 'hat riechen', 'ist riechen', 'hat geriecht'],
+  },
+    {
+    infinitive: 'ankommen',
+    perfect: 'ist angekommen',
+    translation: {
+      ru: 'приезжать',
+      uk: 'приїжджати',
+      en: 'to arrive',
+    },
+    wrongTranslations: {
+      ru: ['уезжать', 'ждать', 'теряться'],
+      uk: ['від’їжджати', 'чекати', 'губитися'],
+      en: ['to depart', 'to wait', 'to get lost'],
+    },
+    wrongPerfect: ['hat angekommen', 'ist ankommen', 'hat ankommen', 'ist angekommt'],
+  },
+  {
+    infinitive: 'abfahren',
+    perfect: 'ist abgefahren',
+    translation: {
+      ru: 'отправляться (на машине)',
+      uk: 'вирушати (на машині)',
+      en: 'to depart (by car)',
+    },
+    wrongTranslations: {
+      ru: ['приезжать', 'останавливаться', 'пересаживаться'],
+      uk: ['приїжджати', 'зупинятися', 'пересідати'],
+      en: ['to arrive', 'to stop', 'to change trains'],
+    },
+    wrongPerfect: ['ist abfahren', 'hat abfahren', 'ist abgefahrt', 'hat abgefahrt'],
+  },
+  {
+    infinitive: 'abnehmen',
+    perfect: 'hat abgenommen',
+    translation: {
+      ru: 'снимать',
+      uk: 'знімати',
+      en: 'to take off',
+    },
+    wrongTranslations: {
+      ru: ['прикреплять', 'хранить', 'ломать'],
+      uk: ['прикріплювати', 'зберігати', 'ламати'],
+      en: ['to attach', 'to keep', 'to break'],
+    },
+    wrongPerfect: ['ist abgenommen', 'hat abnehmen', 'ist abnehmen', 'hat abgenimmt'],
   },
   {
     infinitive: 'scheinen',

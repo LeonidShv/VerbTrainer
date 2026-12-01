@@ -23,6 +23,7 @@
         <!-- Группы меню -->
         <el-menu-item-group v-for="group in item.children" :key="group.index" :title="group.label">
           <el-menu-item v-for="subItem in group.children" :key="subItem.index" :index="subItem.index" @click="handleMenuItemClick(subItem.link)">
+            <span class="menu-item--important" v-if="subItem.lessonNum < 5">&#9733;</span>
             <router-link v-if="subItem.link" :to="subItem.link" class="menu-link">
               {{ subItem.label }}
             </router-link>
@@ -68,6 +69,7 @@ export interface MenuItem {
   disabled?: boolean
   link?: string
   children?: MenuItemGroup[]
+  lessonNum?: number
 }
 
 export interface MenuItemGroup {
@@ -212,5 +214,19 @@ const handleMenuItemClick = (link: string | undefined) => {
   :deep(.el-menu--vertical) {
     font-size: 13px !important;
   }
+}
+
+.menu-item--important {
+  position: absolute;
+  left: 23px;
+  color: #f6c843;
+}
+
+.el-menu-item.is-active .menu-item--important {
+  color: #409eff;
+}
+
+.el-menu--popup .menu-item--important {
+  left: 4px;
 }
 </style>
