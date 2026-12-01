@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import VButton from '@/shared/components/button/VButton.vue'
+import { useVocabularyStore, type WrongAnswer } from '@/features/vocabulary/store/vocabulary'
 
 export interface Question {
     text: string
@@ -13,11 +14,13 @@ interface Props {
     question: Question
     currentIndex?: number
     total?: number
+    type?: 'translation' | 'perfect'
 }
 
 const props = withDefaults(defineProps<Props>(), {
     currentIndex: 0,
     total: 1,
+    type: 'translation',
 })
 
 const emit = defineEmits<{
@@ -26,12 +29,20 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const vocabularyStore = useVocabularyStore()
+
 const selectedAnswer = ref<string | null>(null)
 const isChecked = ref(false)
 const isCorrect = ref(false)
 const isExerciseComplete = ref(false)
 
 const isLastExercise = computed(() => props.currentIndex + 1 >= props.total)
+
+const wrongAnswersFromStore = computed(() => vocabularyStore.wrongAnswers[props.type])
+
+const correctCountFromStore = computed(() => vocabularyStore.correctCount[props.type])
+
+const scorePercentage = computed(() => Math.round((correctCountFromStore.value / props.total) * 100))
 
 const selectAnswer = (value: string) => {
     if (!isChecked.value) {
@@ -42,6 +53,17 @@ const selectAnswer = (value: string) => {
 const checkAnswer = () => {
     isChecked.value = true
     isCorrect.value = selectedAnswer.value === props.question.correctAnswerId
+
+    if (!isCorrect.value) {
+        const wrongAnswer: WrongAnswer = {
+            question: props.question.text,
+            userAnswer: selectedAnswer.value!,
+            correctAnswer: props.question.correctAnswerId,
+        }
+        vocabularyStore.addWrongAnswer(props.type, wrongAnswer)
+    } else {
+        vocabularyStore.incrementCorrectCount(props.type)
+    }
 }
 
 const handleNext = () => {
@@ -60,6 +82,7 @@ const handleRestart = () => {
     isChecked.value = false
     isCorrect.value = false
     isExerciseComplete.value = false
+    vocabularyStore.clearResults(props.type)
     emit('restart')
 }
 </script>
@@ -105,6 +128,23 @@ const handleRestart = () => {
                 <div class="success-icon">✨</div>
                 <h2>{{ t('exercise.successTitle') }}</h2>
                 <p>{{ t('exercise.successMessage') }}</p>
+
+                <div class="score">
+                    <span class="score-value">{{ correctCountFromStore }}/{{ total }}</span>
+                    <span class="score-percentage">({{ scorePercentage }}%)</span>
+                </div>
+
+                <div v-if="wrongAnswersFromStore.length > 0" class="wrong-answers">
+                    <h3>{{ t('exercise.mistakes') || 'Your mistakes:' }}</h3>
+                    <div v-for="(answer, index) in wrongAnswersFromStore" :key="index" class="wrong-item">
+                        <p class="question">{{ answer.question }}</p>
+                        <div class="answer-row">
+                            <span class="user-answer">❌ {{ answer.userAnswer }}</span>
+                            <span class="correct-answer">✅ {{ answer.correctAnswer }}</span>
+                        </div>
+                    </div>
+                </div>
+
                 <VButton type="primary" block size="large" @click="handleRestart">
                     {{ t('exercise.repeatButton') }}
                 </VButton>
@@ -302,6 +342,90 @@ const handleRestart = () => {
     font-size: 16px;
     color: #666;
     line-height: 1.6;
+}
+
+.score {
+    font-size: 20px;
+    font-weight: 700;
+    color: #409eff;
+    margin: 16px 0;
+    padding: 16px;
+    background-color: #f0f9ff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.score-value {
+    font-size: 32px;
+    color: #409eff;
+}
+
+.score-percentage {
+    font-size: 16px;
+    color: #666;
+}
+
+.wrong-answers {
+    margin-top: 24px;
+    padding: 20px;
+    background-color: #fef2f2;
+    border-radius: 8px;
+    overflow-y: auto;
+    text-align: left;
+    width: 100%;
+}
+
+.wrong-answers h3 {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    color: #1f2937;
+    text-align: left;
+}
+
+.wrong-item {
+    padding: 12px;
+    margin-bottom: 12px;
+    background-color: white;
+    border-left: 3px solid #f56c6c;
+    border-radius: 4px;
+}
+
+.wrong-item:last-child {
+    margin-bottom: 0;
+}
+
+.question {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+}
+
+.answer-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.user-answer {
+    padding: 6px 12px;
+    background-color: #f56c6c;
+    color: white;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.correct-answer {
+    padding: 6px 12px;
+    background-color: #67c23a;
+    color: white;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
 }
 
 @keyframes slideInRight {

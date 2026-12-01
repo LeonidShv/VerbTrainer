@@ -20,7 +20,8 @@
   "exercise": {
     "successTitle": "Чудово!",
     "successMessage": "Ви завершили цю вправу",
-    "repeatButton": "Повторити вправу"
+    "repeatButton": "Повторити вправу",
+    "mistakes": "Ваші помилки:"
   },
   "notFound": {
     "title": "Сторінка не знайдена",

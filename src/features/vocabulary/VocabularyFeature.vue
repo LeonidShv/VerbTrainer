@@ -1,19 +1,27 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import ChooseAnswer from '@/features/vocabulary/components/ChooseAnswer.vue'
+import { useVocabularyStore } from '@/features/vocabulary/store/vocabulary'
 import { verbsA1 } from '@/shared/constants/verbsA1.ts'
 import { getVocabularyQuestions, getPerfectFormQuestions, getVocabularyByLesson } from '@/features/vocabulary/helpers'
 
 const route = useRoute()
 const { locale, t } = useI18n()
+const vocabularyStore = useVocabularyStore()
 const currentTranslationIndex = ref(0)
 const currentPerfectIndex = ref(0)
 
 const lessonNumber = computed(() => {
   const lesson = Number(route.params.lesson) || 1
   return Math.max(1, lesson)
+})
+
+watch(lessonNumber, () => {
+  vocabularyStore.clearAllResults()
+  currentTranslationIndex.value = 0
+  currentPerfectIndex.value = 0
 })
 
 const lessonVerbs = computed(() => getVocabularyByLesson(verbsA1, lessonNumber.value))
@@ -61,7 +69,8 @@ const handlePerfectRestart = () => {
           :key="`translation-${currentTranslationIndex}`"
           :question="currentQuestion"
           :current-index="currentTranslationIndex" 
-          :total="lessonVerbs.length" 
+          :total="lessonVerbs.length"
+          type="translation"
           @next="handleTranslationNext"
           @restart="handleTranslationRestart"
         />
@@ -69,7 +78,8 @@ const handlePerfectRestart = () => {
           :key="`perfect-${currentPerfectIndex}`"
           :question="currentPerfectQuestion"
           :current-index="currentPerfectIndex" 
-          :total="lessonVerbs.length" 
+          :total="lessonVerbs.length"
+          type="perfect"
           @next="handlePerfectNext"
           @restart="handlePerfectRestart"
         />

@@ -20,7 +20,8 @@
   "exercise": {
     "successTitle": "Perfekt!",
     "successMessage": "Sie haben diese Übung abgeschlossen",
-    "repeatButton": "Übung wiederholen"
+    "repeatButton": "Übung wiederholen",
+    "mistakes": "Deine Fehler:"
   },
   "notFound": {
     "title": "Seite nicht gefunden",
