@@ -9,7 +9,7 @@
   },
   "vocabulary": {
     "lessonTitle": "Урок {lessonNum}, слова ({startIndex} - {endIndex})",
-    "translationQuestion": "Яка правильна переклад дієслова",
+    "translationQuestion": "Який правильний переклад дієслова",
     "perfectFormQuestion": "Виберіть правильну perfect форму для дієслова"
   },
   "buttons": {
