@@ -23,7 +23,7 @@
         <!-- Группы меню -->
         <el-menu-item-group v-for="group in item.children" :key="group.index" :title="group.label">
           <el-menu-item v-for="subItem in group.children" :key="subItem.index" :index="subItem.index" @click="handleMenuItemClick(subItem.link)">
-            <span class="menu-item--important" v-if="subItem.lessonNum < 5">&#9733;</span>
+            <span class="menu-item--important" v-if="subItem.lessonNum != null && subItem.lessonNum < 5">&#9733;</span>
             <router-link v-if="subItem.link" :to="subItem.link" class="menu-link">
               {{ subItem.label }}
             </router-link>
