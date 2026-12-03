@@ -92,7 +92,7 @@ const handleRestart = () => {
         <template v-if="!isExerciseComplete">
             <div class="card-header">
                 <div class="header-content">
-                    <h2 class="question-text">{{ question.text }}</h2>
+                    <h2 v-html="question.text" class="question-text"/>
                     <p class="answer-result-status" :class="{ success: isCorrect, error: !isCorrect }" v-if="isChecked">
                         {{ isCorrect ? 'Okay!' : 'False!' }}
                     </p>
@@ -190,9 +190,13 @@ const handleRestart = () => {
     margin: 0;
     font-size: 20px;
     min-height: 60px;
-    font-weight: 700;
+    font-weight: 400;
     color: #1f2937;
     line-height: 1.5;
+}
+
+.question-text b {
+    font-weight: 600;
 }
 
 .answer-result-status {
@@ -475,7 +479,6 @@ const handleRestart = () => {
     .question-text {
         font-size: 16px;
         min-height: auto;
-        font-weight: 600;
     }
 
     .answer-result-status {
@@ -498,7 +501,6 @@ const handleRestart = () => {
 
     .answer-btn {
         padding: 10px 12px;
-        font-size: 13px;
         border-radius: 8px;
     }
 

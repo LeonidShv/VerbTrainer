@@ -48,7 +48,7 @@ export function getVocabularyQuestions(
     const shuffledAnswers = shuffleArray(answers)
 
     return {
-      text: `${translationQuestionStart} "${verb.infinitive}"?`,
+      text: `${translationQuestionStart} <b>"${verb.infinitive}"</b>?`,
       answers: shuffledAnswers,
       correctAnswerId: correctAnswer || '',
     }
@@ -67,7 +67,7 @@ export function getPerfectFormQuestions(
     const shuffledAnswers = shuffleArray(answers)
 
     return {
-      text: `${perfectFormQuestionStart} "${verb.infinitive}"`,
+      text: `${perfectFormQuestionStart} <b>"${verb.infinitive}"</b>`,
       answers: shuffledAnswers,
       correctAnswerId: correctAnswer || '',
     }
