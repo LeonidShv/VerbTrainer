@@ -51,6 +51,8 @@ export function getVocabularyQuestions(
       text: `${translationQuestionStart} <b>"${verb.infinitive}"</b>?`,
       answers: shuffledAnswers,
       correctAnswerId: correctAnswer || '',
+      infinitive: verb.infinitive,
+      perfect: verb.perfect
     }
   })
 }

@@ -3,6 +3,7 @@ import { ref, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import ChooseAnswer from '@/features/vocabulary/components/ChooseAnswer.vue'
+import VocabularyItem from '@/features/vocabulary/components/VocabularyItem.vue'
 import { useVocabularyStore } from '@/features/vocabulary/store/vocabulary'
 import { verbsA1 } from '@/shared/constants/verbsA1.ts'
 import { getVocabularyQuestions, getPerfectFormQuestions, getVocabularyByLesson } from '@/features/vocabulary/helpers'
@@ -64,6 +65,16 @@ const handlePerfectRestart = () => {
 <template>
   <div class="vocabulary-feature">
     <section class="choose-answer-section">
+      <div class="word-list">
+        <VocabularyItem 
+          v-for="(verb, index) in translationQuestions"
+          :key="`word-example-${index}`"
+          :word="verb.infinitive"
+          :translation="verb.correctAnswerId"
+          :perfekt="verb.perfect"
+        />
+      </div>
+
       <div class="cards-grid">
         <ChooseAnswer 
           :key="`translation-${currentTranslationIndex}`"
@@ -108,5 +119,11 @@ const handlePerfectRestart = () => {
   .vocabulary-feature {
     gap: 16px;
   }
+}
+
+.word-list {
+  display: flex;
+  flex-direction: column;
+  margin: 16px 0 32px;
 }
 </style>

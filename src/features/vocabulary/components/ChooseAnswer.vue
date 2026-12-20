@@ -469,7 +469,7 @@ const handleRestart = () => {
 
     .card-header {
         padding-bottom: 12px;
-        gap: 8px;
+        gap: 4px;
     }
 
     .header-content {
@@ -478,7 +478,7 @@ const handleRestart = () => {
 
     .question-text {
         font-size: 16px;
-        min-height: auto;
+        min-height: 72px;
     }
 
     .answer-result-status {
