@@ -71,6 +71,13 @@ const nextLesson = computed(() => {
 })
 
 const isLastLesson = computed(() => !lessonMenuItems.value.find(lesson => lesson.lessonNum === nextLesson.value))
+
+const goToNextLesson = async () => {
+  await router.push(`/unregel-verben-a1/${nextLesson.value}`)
+  window.scrollTo({
+    top: 0 
+  })
+}
 </script>
 
 <template>
@@ -112,10 +119,10 @@ const isLastLesson = computed(() => !lessonMenuItems.value.find(lesson => lesson
         type="primary"
         block
         size="large"
-        @click="router.push(`/unregel-verben-a1/${nextLesson}`)"
+        @click="goToNextLesson"
         class="vocabluary__btn-next-lesson"
       >
-        Next Lesson →
+        {{ t('common.nextLesson') }}
       </VButton>
     </section>
   </div>
