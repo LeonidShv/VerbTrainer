@@ -92,7 +92,7 @@ function playAudio() {
 }
 
 .word-perfekt-text {
-  min-width: 80px;
+  min-width: 101px;
   line-height: 26px;
   cursor: pointer;
 }
@@ -126,6 +126,8 @@ function playAudio() {
 .audio-button {
   display: flex;
   align-items: center;
+  position: relative;
+  z-index: 999;
   justify-content: center;
   width: 26px;
   height: 26px;
