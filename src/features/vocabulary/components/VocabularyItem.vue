@@ -1,15 +1,39 @@
 
 <script setup lang="ts">
+import { computed, ref, onMounted } from 'vue'
+
 interface Props {
   word: string
   translation: string
   perfekt: string
 }
 
-withDefaults(defineProps<Props>(), {
+const props =withDefaults(defineProps<Props>(), {
   word: '',
   translation: '',
   perfekt: '',
+})
+
+const audioSrc = computed(() => {
+  const filename = props.perfekt.replace(/[ ÄäÖöÜüßẞ]/g, '_')
+
+  return `/VerbTrainer/audio/${filename}.wav`
+})
+
+const audioExists = ref(false)
+
+onMounted(() => {
+  const audio = new Audio(audioSrc.value)
+
+  audio.addEventListener('canplay', () => {
+    audioExists.value = true
+  }, { once: true })
+
+  audio.addEventListener('error', () => {
+    audioExists.value = false
+  }, { once: true })
+
+  audio.load()
 })
 </script>
 
@@ -19,6 +43,7 @@ withDefaults(defineProps<Props>(), {
     <div class="word-info">
       <span class="word-original">{{ word }}</span>
       <span class="word-perfekt">{{ perfekt }}</span>
+       <audio v-if="audioExists" :src="audioSrc" controls preload="none" />
     </div>
 
     <span class="word-translation">
