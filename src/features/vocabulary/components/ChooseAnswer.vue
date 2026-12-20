@@ -157,6 +157,7 @@ const handleRestart = () => {
 
 <style scoped>
 .choose-answer-card {
+    /* TODO: dry #2 */
     max-width: 540px;
     margin: 20px auto;
     padding: 32px;

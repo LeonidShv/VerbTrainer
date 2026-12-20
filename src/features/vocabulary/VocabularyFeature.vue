@@ -122,8 +122,17 @@ const handlePerfectRestart = () => {
 }
 
 .word-list {
+  /* TODO: dry #2 */
   display: flex;
   flex-direction: column;
-  margin: 16px 0 32px;
+  margin: 20px auto;
+  max-width: 540px;
+  padding: 32px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+  border-radius: 16px;
+  box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.08),
+      0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(64, 158, 255, 0.1);
 }
 </style>
