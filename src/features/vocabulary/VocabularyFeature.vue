@@ -41,7 +41,7 @@ const perfectQuestions = computed(() =>
   ),
 )
 
-const currentQuestion = computed(() => translationQuestions.value[currentTranslationIndex.value]!)
+const currentTranslationQuestion = computed(() => translationQuestions.value[currentTranslationIndex.value]!)
 const currentPerfectQuestion = computed(() => perfectQuestions.value[currentPerfectIndex.value]!)
 
 const handleTranslationNext = () => {
@@ -67,7 +67,7 @@ const handlePerfectRestart = () => {
       <div class="cards-grid">
         <ChooseAnswer 
           :key="`translation-${currentTranslationIndex}`"
-          :question="currentQuestion"
+          :question="currentTranslationQuestion"
           :current-index="currentTranslationIndex" 
           :total="lessonVerbs.length"
           type="translation"
