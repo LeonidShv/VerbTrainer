@@ -17,7 +17,7 @@ const props = withDefaults(defineProps<Props>(), {
 const audioSrc = computed(() => {
   const filename = props.perfekt.replace(/[ ÄäÖöÜüßẞ]/g, '_')
 
-  return `/VerbTrainer/audio/${filename}.wav`
+  return `/VerbTrainer/audio/verbsA1/${filename}.wav`
 })
 
 const audioExists = ref(false)
