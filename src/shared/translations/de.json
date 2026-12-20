@@ -1,6 +1,7 @@
 {
   "common": {
-    "lesson": "Lektion"
+    "lesson": "Lektion",
+    "nextLesson": "Nächste Lektion →"
   },
   "menu": {
     "irregularVerbsA1": "Unreg. Verben - A1",

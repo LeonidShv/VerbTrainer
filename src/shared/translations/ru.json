@@ -1,6 +1,7 @@
 {
   "common": {
-    "lesson": "Урок"
+    "lesson": "Урок",
+    "nextLesson": "Следующий урок →"
   },
   "menu": {
     "irregularVerbsA1": "Непр. глаголы - A1",

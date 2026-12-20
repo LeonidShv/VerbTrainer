@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import ChooseAnswer from '@/features/vocabulary/components/ChooseAnswer.vue'
 import VocabularyItem from '@/features/vocabulary/components/VocabularyItem.vue'
 import { useVocabularyStore } from '@/features/vocabulary/store/vocabulary'
 import { verbsA1 } from '@/shared/constants/verbsA1.ts'
 import { getVocabularyQuestions, getPerfectFormQuestions, getVocabularyByLesson } from '@/features/vocabulary/helpers'
+import { useLessonMenuItems } from '@/shared/composables/useLessonMenuItems'
+import VButton from '@/shared/components/button/VButton.vue'
 
 const route = useRoute()
+const router = useRouter()
 const { locale, t } = useI18n()
 const vocabularyStore = useVocabularyStore()
 const currentTranslationIndex = ref(0)
@@ -60,6 +63,14 @@ const handleTranslationRestart = () => {
 const handlePerfectRestart = () => {
   currentPerfectIndex.value = 0
 }
+
+const { lessonMenuItems } = useLessonMenuItems(verbsA1)
+
+const nextLesson = computed(() => {
+  return lessonNumber.value + 1
+})
+
+const isLastLesson = computed(() => !lessonMenuItems.value.find(lesson => lesson.lessonNum === nextLesson.value))
 </script>
 
 <template>
@@ -95,6 +106,17 @@ const handlePerfectRestart = () => {
           @restart="handlePerfectRestart"
         />
       </div>
+
+      <VButton
+        v-if="!isLastLesson"
+        type="primary"
+        block
+        size="large"
+        @click="router.push(`/unregel-verben-a1/${nextLesson}`)"
+        class="vocabluary__btn-next-lesson"
+      >
+        Next Lesson →
+      </VButton>
     </section>
   </div>
 </template>
@@ -134,5 +156,11 @@ const handlePerfectRestart = () => {
       0 8px 32px rgba(0, 0, 0, 0.08),
       0 2px 8px rgba(0, 0, 0, 0.04);
   border: 1px solid rgba(64, 158, 255, 0.1);
+}
+
+.vocabluary__btn-next-lesson {
+  display: flex;
+  margin-left: auto;
+  margin-top: 40px;
 }
 </style>

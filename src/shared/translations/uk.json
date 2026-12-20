@@ -1,6 +1,7 @@
 {
   "common": {
-    "lesson": "Урок"
+    "lesson": "Урок",
+    "nextLesson": "Наступний урок →"
   },
   "menu": {
     "irregularVerbsA1": "Неправ. дієслова - A1",
