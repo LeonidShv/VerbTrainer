@@ -8,6 +8,8 @@ export interface Question {
     text: string
     answers: string[]
     correctAnswerId: string
+    perfect: string
+    infinitive: string
 }
 
 interface Props {

@@ -28,6 +28,7 @@ export function getVocabularyQuestions(
   lang: unknown = DEFAULT_LANGUAGE,
   translationQuestionStart: string,
 ): Question[] {
+  // TODO: dry #1
   let validLang: AvailableLanguage
 
   if (typeof lang === 'string') {
@@ -51,8 +52,8 @@ export function getVocabularyQuestions(
       text: `${translationQuestionStart} <b>"${verb.infinitive}"</b>?`,
       answers: shuffledAnswers,
       correctAnswerId: correctAnswer || '',
-      infinitive: verb.infinitive,
-      perfect: verb.perfect
+      infinitive: verb.infinitive || '',
+      perfect: verb.perfect || '',
     }
   })
 }
@@ -61,6 +62,7 @@ export function getPerfectFormQuestions(
   verbs: Verb[],
   perfectFormQuestionStart: string,
 ): Question[] {
+  // TODO: dry #1
   return verbs.map((verb) => {
     const correctAnswer = verb.perfect?.trim()
     const wrongAnswers = verb.wrongPerfect?.filter((answer) => answer && answer.trim()) ?? []
@@ -72,6 +74,8 @@ export function getPerfectFormQuestions(
       text: `${perfectFormQuestionStart} <b>"${verb.infinitive}"</b>`,
       answers: shuffledAnswers,
       correctAnswerId: correctAnswer || '',
+      infinitive: verb.infinitive || '',
+      perfect: verb.perfect || '',
     }
   })
 }
