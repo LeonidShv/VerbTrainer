@@ -2,6 +2,8 @@
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import VButton from '@/shared/components/button/VButton.vue'
+import ChooseAnswerStatus from '@/features/vocabulary/components/ChooseAnswerStatus.vue'
+import ChooseAnswerCompleted from '@/features/vocabulary/components/ChooseAnswerCompleted.vue'
 import { useVocabularyStore, type WrongAnswer } from '@/features/vocabulary/store/vocabulary'
 
 export interface Question {
@@ -43,8 +45,6 @@ const isLastExercise = computed(() => props.currentIndex + 1 >= props.total)
 const wrongAnswersFromStore = computed(() => vocabularyStore.wrongAnswers[props.type])
 
 const correctCountFromStore = computed(() => vocabularyStore.correctCount[props.type])
-
-const scorePercentage = computed(() => Math.round((correctCountFromStore.value / props.total) * 100))
 
 const selectAnswer = (value: string) => {
     if (!isChecked.value) {
@@ -92,15 +92,13 @@ const handleRestart = () => {
 <template>
     <div class="choose-answer-card">
         <template v-if="!isExerciseComplete">
-            <div class="card-header">
-                <div class="header-content">
-                    <h2 v-html="question.text" class="question-text"/>
-                    <p class="answer-result-status" :class="{ success: isCorrect, error: !isCorrect }" v-if="isChecked">
-                        {{ isCorrect ? 'Okay!' : 'False!' }}
-                    </p>
-                </div>
-                <div class="progress-indicator">{{ currentIndex + 1 }}/{{ total }}</div>
-            </div>
+            <ChooseAnswerStatus
+                :questionText="question.text"
+                :isCorrect="isCorrect"
+                :isChecked="isChecked"
+                :currentIndex="currentIndex"
+                :total="total"
+            />
 
             <div class="card-content">
                 <div class="answers-list">
@@ -126,31 +124,12 @@ const handleRestart = () => {
         </template>
 
         <template v-else>
-            <div class="success-message">
-                <div class="success-icon">✨</div>
-                <h2>{{ t('exercise.successTitle') }}</h2>
-                <p>{{ t('exercise.successMessage') }}</p>
-
-                <div class="score">
-                    <span class="score-value">{{ correctCountFromStore }}/{{ total }}</span>
-                    <span class="score-percentage">({{ scorePercentage }}%)</span>
-                </div>
-
-                <div v-if="wrongAnswersFromStore.length > 0" class="wrong-answers">
-                    <h3>{{ t('exercise.mistakes') || 'Your mistakes:' }}</h3>
-                    <div v-for="(answer, index) in wrongAnswersFromStore" :key="index" class="wrong-item">
-                        <p class="question">{{ answer.question }}</p>
-                        <div class="answer-row">
-                            <span class="user-answer">❌ {{ answer.userAnswer }}</span>
-                            <span class="correct-answer">✅ {{ answer.correctAnswer }}</span>
-                        </div>
-                    </div>
-                </div>
-
-                <VButton type="primary" block size="large" @click="handleRestart">
-                    {{ t('exercise.repeatButton') }}
-                </VButton>
-            </div>
+            <ChooseAnswerCompleted 
+                :correctCountFromStore="correctCountFromStore"
+                :total="total"
+                :wrongAnswersFromStore="wrongAnswersFromStore || []"
+                @handleRestart="handleRestart"
+            />
         </template>
     </div>
 </template>
@@ -170,67 +149,6 @@ const handleRestart = () => {
     flex-direction: column;
     gap: 28px;
     border: 1px solid rgba(64, 158, 255, 0.1);
-}
-
-.card-header {
-    border-bottom: 2px solid #e8f4fd;
-    padding-bottom: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-}
-
-.header-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    flex: 1;
-}
-
-.question-text {
-    margin: 0;
-    font-size: 20px;
-    min-height: 60px;
-    font-weight: 400;
-    color: #1f2937;
-    line-height: 1.5;
-}
-
-.question-text b {
-    font-weight: 600;
-}
-
-.answer-result-status {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-    white-space: nowrap;
-    padding: 6px 12px;
-    border-radius: 8px;
-    animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    color: white;
-}
-
-.answer-result-status.success {
-    background-color: #67c23a;
-    border: 1px solid #67c23a;
-}
-
-.answer-result-status.error {
-    background-color: #f56c6c;
-    border: 1px solid #f56c6c;
-}
-
-.progress-indicator {
-    font-size: 14px;
-    font-weight: 600;
-    color: #666;
-    padding: 4px 10px;
-    background-color: #f5f7fa;
-    border-radius: 6px;
-    white-space: nowrap;
 }
 
 .card-content {
@@ -323,118 +241,6 @@ const handleRestart = () => {
     gap: 16px;
 }
 
-.success-message {
-    padding: 60px 32px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-}
-
-.success-icon {
-    font-size: 48px;
-    animation: bounce 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.success-message h2 {
-    margin: 0;
-    font-size: 28px;
-    font-weight: 700;
-    color: #1f2937;
-}
-
-.success-message p {
-    margin: 0;
-    font-size: 16px;
-    color: #666;
-    line-height: 1.6;
-}
-
-.score {
-    font-size: 20px;
-    font-weight: 700;
-    color: #409eff;
-    margin: 16px 0;
-    padding: 16px;
-    background-color: #f0f9ff;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.score-value {
-    font-size: 32px;
-    color: #409eff;
-}
-
-.score-percentage {
-    font-size: 16px;
-    color: #666;
-}
-
-.wrong-answers {
-    margin-top: 24px;
-    padding: 20px;
-    background-color: #fef2f2;
-    border-radius: 8px;
-    overflow-y: auto;
-    text-align: left;
-    width: 100%;
-}
-
-.wrong-answers h3 {
-    margin: 0 0 16px 0;
-    font-size: 16px;
-    color: #1f2937;
-    text-align: left;
-}
-
-.wrong-item {
-    padding: 12px;
-    margin-bottom: 12px;
-    background-color: white;
-    border-left: 3px solid #f56c6c;
-    border-radius: 4px;
-}
-
-.wrong-item:last-child {
-    margin-bottom: 0;
-}
-
-.question {
-    margin: 0 0 8px 0;
-    font-size: 14px;
-    color: #333;
-    font-weight: 500;
-}
-
-.answer-row {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.user-answer {
-    padding: 6px 12px;
-    background-color: #f56c6c;
-    color: white;
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: 500;
-}
-
-.correct-answer {
-    padding: 6px 12px;
-    background-color: #67c23a;
-    color: white;
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: 500;
-}
-
 @keyframes slideInRight {
     from {
         opacity: 0;
@@ -447,20 +253,6 @@ const handleRestart = () => {
     }
 }
 
-@keyframes bounce {
-    0% {
-        transform: scale(0) rotate(-45deg);
-    }
-
-    50% {
-        transform: scale(1.1);
-    }
-
-    100% {
-        transform: scale(1) rotate(0deg);
-    }
-}
-
 /* Mobile Optimization */
 @media (max-width: 768px) {
     .choose-answer-card {
@@ -468,30 +260,6 @@ const handleRestart = () => {
         margin: 12px;
         padding: 16px;
         gap: 16px;
-    }
-
-    .card-header {
-        padding-bottom: 12px;
-        gap: 4px;
-    }
-
-    .header-content {
-        gap: 8px;
-    }
-
-    .question-text {
-        font-size: 16px;
-        min-height: 72px;
-    }
-
-    .answer-result-status {
-        font-size: 13px;
-        padding: 4px 8px;
-    }
-
-    .progress-indicator {
-        font-size: 12px;
-        padding: 3px 8px;
     }
 
     .card-content {
@@ -511,106 +279,5 @@ const handleRestart = () => {
         padding-top: 12px;
         gap: 12px;
     }
-
-    .success-message {
-        padding: 24px 16px;
-        gap: 12px;
-    }
-
-    .success-icon {
-        font-size: 36px;
-    }
-
-    .success-message h2 {
-        font-size: 20px;
-    }
-
-    .success-message p {
-        font-size: 14px;
-    }
-
-    .score {
-        font-size: 16px;
-        margin: 12px 0;
-        padding: 12px;
-        flex-direction: column;
-    }
-
-    .score-value {
-        font-size: 24px;
-    }
-
-    .score-percentage {
-        font-size: 14px;
-    }
-
-    .wrong-answers {
-        margin-top: 16px;
-        padding: 12px;
-        max-height: 300px;
-    }
-
-    .wrong-answers h3 {
-        margin: 0 0 12px 0;
-        font-size: 14px;
-    }
-
-    .wrong-item {
-        padding: 8px;
-        margin-bottom: 8px;
-    }
-
-    .question {
-        margin: 0 0 6px 0;
-        font-size: 12px;
-    }
-
-    .answer-row {
-        gap: 8px;
-    }
-
-    .user-answer,
-    .correct-answer {
-        padding: 4px 8px;
-        font-size: 11px;
-    }
-
-    :deep(.el-button--large) {
-        padding: 8px 16px;
-        font-size: 13px;
-    }
-}
-
-:deep(.el-button--primary) {
-    background-color: #409eff;
-    border-color: #409eff;
-    font-weight: 600;
-}
-
-:deep(.el-button--primary:hover) {
-    background-color: #66b1ff;
-    border-color: #66b1ff;
-}
-
-:deep(.el-button--success) {
-    background-color: #67c23a;
-    border-color: #67c23a;
-    font-weight: 600;
-}
-
-:deep(.el-button--success:hover) {
-    background-color: #85ce61;
-    border-color: #85ce61;
-}
-
-:deep(.el-button--large) {
-    padding: 11px 23px;
-    font-size: 15px;
-}
-
-:deep(.el-button:disabled) {
-    background-color: #c6c6c6;
-    border-color: #c6c6c6;
-    color: white;
 }
 </style>
