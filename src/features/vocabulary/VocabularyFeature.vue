@@ -9,6 +9,7 @@ import { verbsA1 } from '@/shared/constants/verbsA1.ts'
 import { getVocabularyQuestions, getPerfectFormQuestions, getVocabularyByLesson } from '@/features/vocabulary/helpers'
 import { useLessonMenuItems } from '@/shared/composables/useLessonMenuItems'
 import VButton from '@/shared/components/button/VButton.vue'
+import ListenAndWriteExercise from '@/features/vocabulary/components/ListenAndWriteExercise.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -16,6 +17,7 @@ const { locale, t } = useI18n()
 const vocabularyStore = useVocabularyStore()
 const currentTranslationIndex = ref(0)
 const currentPerfectIndex = ref(0)
+const currentAudioQuestionIndex = ref(0)
 
 const lessonNumber = computed(() => {
   const lesson = Number(route.params.lesson) || 1
@@ -47,6 +49,8 @@ const perfectQuestions = computed(() =>
 
 const currentTranslationQuestion = computed(() => translationQuestions.value[currentTranslationIndex.value]!)
 const currentPerfectQuestion = computed(() => perfectQuestions.value[currentPerfectIndex.value]!)
+const currentAudioQuestion = computed(() => perfectQuestions.value[currentAudioQuestionIndex.value]!)
+
 
 const handleTranslationNext = () => {
   currentTranslationIndex.value++
@@ -54,6 +58,14 @@ const handleTranslationNext = () => {
 
 const handlePerfectNext = () => {
   currentPerfectIndex.value++
+}
+
+const handleListenAndWriteNext = () => {
+  currentAudioQuestionIndex.value++
+}
+
+const handleListenAndWriteRestart = () => {
+  currentAudioQuestionIndex.value = 0
 }
 
 const handleTranslationRestart = () => {
@@ -112,6 +124,15 @@ const goToNextLesson = async () => {
           @next="handlePerfectNext"
           @restart="handlePerfectRestart"
         />
+
+        <ListenAndWriteExercise
+          :questionText="t('vocabulary.writeWhatYouHear')"
+          :correct-answer="currentAudioQuestion.correctAnswerId"
+          :current-index="currentAudioQuestionIndex"
+          :total="lessonVerbs.length"
+          @next="handleListenAndWriteNext"
+          @restart="handleListenAndWriteRestart"
+      />
       </div>
 
       <VButton

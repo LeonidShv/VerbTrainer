@@ -11,7 +11,13 @@
   "vocabulary": {
     "lessonTitle": "Урок {lessonNum}, слова ({startIndex} - {endIndex})",
     "translationQuestion": "Який правильний переклад дієслова",
-    "perfectFormQuestion": "Виберіть правильну perfect форму для дієслова"
+    "perfectFormQuestion": "Виберіть правильну perfect форму для дієслова",
+    "listenToAudio": "Слухати аудіо",
+    "listenCarefullyAndWrite": "Уважно прослухайте та напишіть те, що почули.",
+    "yourAnswer": "Ваша відповідь",
+    "typeWhatYouHear": "Введіть те, що ви почули...",
+    "correctAnswer": "Правильна відповідь:",
+    "writeWhatYouHear": "Напишіть почуте"
   },
   "buttons": {
     "checkAnswer": "Перевірити відповідь",

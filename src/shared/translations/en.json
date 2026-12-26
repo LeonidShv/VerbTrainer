@@ -11,7 +11,13 @@
   "vocabulary": {
     "lessonTitle": "Lesson {lessonNum}, words ({startIndex} - {endIndex})",
     "translationQuestion": "What is the correct translation of the verb",
-    "perfectFormQuestion": "Select the correct perfect form for the verb"
+    "perfectFormQuestion": "Select the correct perfect form for the verb",
+    "listenToAudio": "Listen to audio",
+    "listenCarefullyAndWrite": "Listen carefully and write what you hear.",
+    "yourAnswer": "Your answer",
+    "typeWhatYouHear": "Type what you hear...",
+    "correctAnswer": "Correct answer:",
+    "writeWhatYouHear": "Write what you hear"
   },
   "buttons": {
     "checkAnswer": "Check Answer",

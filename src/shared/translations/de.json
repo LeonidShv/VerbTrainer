@@ -11,7 +11,13 @@
   "vocabulary": {
     "lessonTitle": "Lektion {lessonNum}, Wörter ({startIndex} - {endIndex})",
     "translationQuestion": "Welche ist die richtige Übersetzung des Verbs",
-    "perfectFormQuestion": "Wählen Sie die richtige Perfektform für das Verb"
+    "perfectFormQuestion": "Wählen Sie die richtige Perfektform für das Verb",
+    "listenToAudio": "Audio anhören",
+    "listenCarefullyAndWrite": "Höre aufmerksam zu und schreibe auf, was du hörst.",
+    "yourAnswer": "Deine Antwort",
+    "typeWhatYouHear": "Schreibe auf, was du hörst...",
+    "correctAnswer": "Richtige Antwort:",
+    "writeWhatYouHear": "Schreibe auf, was du gehört hast"
   },
   "buttons": {
     "checkAnswer": "Antwort überprüfen",

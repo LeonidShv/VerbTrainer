@@ -11,7 +11,13 @@
   "vocabulary": {
     "lessonTitle": "Урок {lessonNum}, слова ({startIndex} - {endIndex})",
     "translationQuestion": "Какой правильный перевод глагола",
-    "perfectFormQuestion": "Выберите правильную perfect форму для глагола"
+    "perfectFormQuestion": "Выберите правильную perfect форму для глагола",
+    "listenToAudio": "Слушать аудио",
+    "listenCarefullyAndWrite": "Внимательно прослушайте и напишите то, что услышали.",
+    "yourAnswer": "Ваш ответ",
+    "typeWhatYouHear": "Введите то, что вы услышали...",
+    "correctAnswer": "Правильный ответ:",
+    "writeWhatYouHear": "Напишите услышанное"
   },
   "buttons": {
     "checkAnswer": "Проверить ответ",
