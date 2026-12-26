@@ -127,7 +127,7 @@ function playAudio() {
   display: flex;
   align-items: center;
   position: relative;
-  z-index: 999;
+  z-index: 10;
   justify-content: center;
   width: 26px;
   height: 26px;

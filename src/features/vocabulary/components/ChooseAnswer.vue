@@ -55,7 +55,8 @@
       <ChooseAnswerCompleted 
         :correctCountFromStore="correctCountFromStore" 
         :total="total"
-        :wrongAnswersFromStore="wrongAnswersFromStore || []" @handleRestart="handleRestart" 
+        :wrongAnswersFromStore="wrongAnswersFromStore || []" 
+        @handleRestart="handleRestart" 
       />
     </template>
   </div>

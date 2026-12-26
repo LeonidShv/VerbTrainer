@@ -83,8 +83,8 @@ withDefaults(defineProps<Props>(), {
   color: white;
 
    @media (max-width: 768px) {
-      padding: 4px 8px;
-      font-size: 13px;
+    padding: 3px 6px;
+    font-size: 12px;
   }
 }
 
@@ -106,8 +106,8 @@ withDefaults(defineProps<Props>(), {
   white-space: nowrap;
 
   @media (max-width: 768px) {
-    padding: 3px 8px;
-    font-size: 12px;
+    padding: 2px 5px;
+    font-size: 11px;
   }
 }
 </style>

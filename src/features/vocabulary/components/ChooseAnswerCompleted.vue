@@ -27,11 +27,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import VButton from '@/shared/components/button/VButton.vue'
 import { type WrongAnswer } from '@/features/vocabulary/store/vocabulary'
-
 
 const emit = defineEmits<{
   handleRestart: []
@@ -50,13 +49,7 @@ const props = withDefaults(defineProps<Props>(), {
   wrongAnswersFromStore: () => []
 })
 
-onMounted(() => {
-  console.log(props.wrongAnswersFromStore);
-  
-})
-
 const scorePercentage = computed(() => Math.round((props.correctCountFromStore / props.total) * 100))
-
 </script>
 
 <style lang="scss" scoped>

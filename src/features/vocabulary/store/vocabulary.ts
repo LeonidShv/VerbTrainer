@@ -7,7 +7,7 @@ export interface WrongAnswer {
   correctAnswer: string
 }
 
-type ExerciseType = 'translation' | 'perfect'
+type ExerciseType = 'translation' | 'perfect' | 'audio'
 
 interface ExerciseResult {
   wrongAnswers: Record<ExerciseType, WrongAnswer[]>
@@ -18,11 +18,13 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
   const wrongAnswers = ref<Record<ExerciseType, WrongAnswer[]>>({
     translation: [],
     perfect: [],
+    audio: [],
   })
 
   const correctCount = ref<Record<ExerciseType, number>>({
     translation: 0,
     perfect: 0,
+    audio: 0,
   })
 
   const exerciseHistory = ref<Map<string, ExerciseResult>>(new Map())
@@ -41,8 +43,16 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
   }
 
   const clearAllResults = () => {
-    wrongAnswers.value = { translation: [], perfect: [] }
-    correctCount.value = { translation: 0, perfect: 0 }
+    wrongAnswers.value = { 
+      translation: [], 
+      perfect: [], 
+      audio: [] 
+    }
+    correctCount.value = { 
+      translation: 0, 
+      perfect: 0, 
+      audio: 0 
+    }
   }
 
   return {
